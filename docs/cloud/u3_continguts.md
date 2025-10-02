@@ -6,7 +6,7 @@
 
 !!! tip "Repàs de xarxes"
 
-    Aquesta unitat dona per assolits els coneixements respecte a xarxes, subxarxes i direccionament. Pots trobar un repàs  [ací](../../suport/repasXarxes). 
+    Aquesta unitat dona per assolits els coneixements respecte a xarxes, subxarxes i direccionament. Pots trobar un repàs  [ací](../suport/repasXarxes.md). 
 
 ### Què és una VPC (Virtual Private Cloud)
 En AWS, una **VPC** és una xarxa virtual aïllada dins del núvol on pots definir rangs d’adreces IP, subxarxes, rutes i policies de seguretat. És l’equivalent d’un centre de dades virtual, però amb la flexibilitat d’escala, integració i gestió que ofereix el núvol.
@@ -125,3 +125,63 @@ El més recomanable és utilitzar ambdós mecanismes: SG per protegir cada inst�
 !!! tip "Entregable"
     En aquest punt es recomana realitzar l'exercici 1 de l'entregable d'aquesta unitat disponile a Aules.
     
+---
+
+## Introducció a AWS Lambda
+
+Lambda és la porta d’entrada al món serverless: en lloc de pensar en servidors que cal encendre, configurar i mantenir, definim funcions petites —trossets de codi— que s’executen en resposta a esdeveniments. Aquest model és molt potent per a tasques curtes i puntuals: processar una imatge quan s’ha pujat a un bucket, respondre una crida HTTP lleugera, o executar treballs programats.
+
+A diferència d’una màquina virtual (EC2), Lambda s’encarrega automàticament de l’escalat, de la gestió de la infraestructura i del pagament per ús. Això simplifica molt el treball del desenvolupador, però també obliga a pensar de manera diferent: la lògica ha de ser eficient, les funcions són efímeres i hi ha limitacions en temps d’execució i recursos (per això cal dividir problemes en tasques petites i responsabilitats clares).
+
+<img src="../../assets/u3/u3_2.png" alt="u3_2" class="centered-image-50"/>
+
+### Què és Lambda i per a què serveix
+
+Lambda permet executar codi en resposta a events (esdeveniments). Un esdeveniment pot ser, per exemple:
+
+- La pujada d’un fitxer a S3
+
+- La crida d’una API mitjançant API Gateway
+
+- Un esdeveniment programat (cron) amb EventBridge
+
+- Una notificació des d’un altre servei.
+
+
+Els punts forts de Lambda són clars: no cal gestionar servidors, escales de forma automàtica, pagues només pel temps d’execució i integres fàcilment amb molts serveis AWS. Això el fa ideal per a microtasques, processament asincrònic, pipelines de dades lleugeres i lògica de backend puntual.
+
+També cal conèixer algunes característiques que condicionen el disseny:
+
+- Les funcions són estateless (l’estat no es garanteix entre invocacions; si necessites estat, utilitza S3, DynamoDB, RDS, etc.);
+
+- El temps d’execució és limitat (pensa les funcions com a tasques curtes);
+
+- Hi ha consideracions de cold start (la primera invocació pot tardar una mica més, especialment amb runtimes grans o si utilitzes arquitectura ARM vs x86).
+
+
+### Integracions habituals
+
+Lambda s’integra amb molts serveis. Els més rellevants per a nosaltres (visió bàsica):
+
+- **S3** — Lambda pot ser cridat quan es puja un objecte a un bucket (útil per processar imatges, generar miniatures, indexar fitxers).
+
+- **API Gateway** — Serveix per exposar una funció Lambda com a endpoint HTTP/REST o HTTP API (per crear APIs sense servidor).
+
+- **EventBridg** — Per executar funcions en horaris programats o en reacció a esdeveniments del sistema.
+
+- **CloudWatch** — Guardarà els logs de la funció i pot activar alarmes si cal.
+
+No aprofundirem ara en totes aquestes integracions; l’objectiu és entendre el concepte i veure’n un cas pràctic senzill.
+
+### Seguretat: rol d’execució
+
+Quan Lambda necessita accedir a altres serveis (per exemple, escriure en CloudWatch Logs, llegir d’un bucket S3, accedir a Secrets Manager), ho fa en nom seu mitjançant un rol d’execució (execution role). Aquest rol és una identitat IAM que atorga permisos perquè la funció puga fer accions concretes.
+
+!!! info "Rol laboratori"
+    Com que AWS Academy no ens permet crear nous rols IAM, gastarem els que du per defecte el laboratori.
+
+!!! tip "Pràctica sugerida"
+    En aquest punt dels continguts, es recomana fer la [pràctica 4 de la unitat 3](u3_practiques.md).
+
+!!! tip "Curs AWS Academy Cloud Foundations "
+    Una vegada feta les pràctica 4 s'ha de realitzar la secció 7 i l'activitat que la segueix del mòdul 6 (*Informàtica*) del curs d' *AWS Academy Cloud Foundations*.

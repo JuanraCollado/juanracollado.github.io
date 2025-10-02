@@ -81,10 +81,23 @@
     Totes les subxarxes, per defecte, tenen accés als elements que estan dins de la mateixa VPC. És per això pel que no cal crear una RT a la privada, ja que aquesta no volem que tinga accés a Internet, sino que sols es puga accedir des de la privada.
 
 ### 5. Verificació de la pràctica
-1. Comprova que la subxarxa pública té accés a internet. Per fer-ho, pots crear una EC2 i fer un ping cap a l'exterior.
-2. Comprova que la subxarxa privada no té accés a internet. 
-3. Comprova que entre la subxarxa pública i la privada tenen connexió. Recorda que per fer-ho, cal utilitzar les IP's privades ja que ambdues màquines estan dins de la mateixa VPC.
-4. Prova a connectar des de el bastió al EC2 de la subxarxa privada per SSH. Si cal, dona-li permisos de SG per poder fer-ho.
+1.Comprova que la subxarxa pública té accés a internet. Per fer-ho, pots crear una EC2 i fer un ping cap a l'exterior.
+!!! danger "IMPORTANT"
+    És important que durant la creació del EC2, seleccionem la VPC i la subxarxa en la qual volem que estiga l'EC2, sinó ho farà a la VPC per defecte.
+    <img src="../../assets/u3/p1_10.png" alt="p1_10" class="centered-image-50"/>
+
+
+
+    <img src="../../assets/u3/p1_11.png" alt="p1_11" class="centered-image-50"/>
+
+    També és important que si és estem a una subxarxa pública (accessible desde fora), li diguem que ens autoassigne una ip pública.
+
+
+2.Comprova que la subxarxa privada no té accés a internet. 
+
+3.Comprova que entre la subxarxa pública i la privada tenen connexió. Recorda que per fer-ho, cal utilitzar les IP's privades ja que ambdues màquines estan dins de la mateixa VPC.
+
+4.Prova a connectar des de el bastió al EC2 de la subxarxa privada per SSH. Si cal, dona-li permisos de SG per poder fer-ho.
 
 !!! info "No borrar aquesta pràctica"
     La pràctica 2 partix de la pràctica 1 per tant s'aconsella no resetejar el laboratori encara.
@@ -156,13 +169,52 @@ Aquesta regla té prioritat, per tant tenim que assegurar-se que el Rule number 
 <img src="../../assets/u3/p2_4.png" alt="p2_4" class="centered-image-80"/>
 
 ### 4. Comprovar el funcionament
-1. SSH desde bastió a privada -> OK, estem dins del rang permés.
+1. SSH desde bastió a privada -> OK, estem dins del rang permés (Revisar punt 4.1)
 2. Des de qualsevol màquina, HTTP (per exemple, des del navegador) -> OK. El port 80 està permés per a tots.
 3. Com que no podem simular una IP de forma fàcil, confiarem en que si vinguera una connexió d'aquesta direcció es bloquejaria.
 
 !!! info "NACL o SG"
     Els SG són suficients per protegir cas a cas, però no poden fer DENY explícit.
     El NACL pot actuar com un tallafocs de subnet: encara que algú erròniament obri el SG a 0.0.0.0/0, la subnet té un mur per defecte contra IPs sospitoses.
+
+#### 4.1. SSH intern (EC2-EC2)
+
+A la unitat anterior es va estudiar com connectar per SSH desde un client extern (el nostre terminal del nostre PC, per exemple) a una EC2 que tenim a AWS però, i si una vegada connectats a aquesta màquina volem fer SSH a altra màquina que està dins de la VPC, com és el cas d'un bastió?
+
+Donat que, si ho hem fet bé, totes les instàncies comparteixen les mateixes claus, no es massa complicat. Cal seguir aquests pasos tant en sistemes Linux com Mac. Per a Windows es pot seguir el següent [article oficial d'AWS](https://repost.aws/es/knowledge-center/ec2-linux-private-subnet-bastion-host).
+
+Aquest procés aprofita que es gasta la mateixa clau per fer un reenviament d'agent SSH i així evitar que tinga que passar-me la clau *.pem* a totes les instàncies sino que sols té que estar en la primera a la que ens connectem, en aquest cas, el bastió.
+
+En primer lloc, comprovem que la clau té els permisos adequats (400) i executarem les següents instruccions des de terminal:
+
+- Executem ssh-agent
+```
+eval $(ssh-agent)
+```
+
+- Carreguem en memòria la clau privada de la instància
+```
+ssh-add labsuser.pem
+```
+
+- Revisem que la clau s'ha afegit correctament
+```
+ssh-add -l
+```
+
+- Ara ja sols ens queda connectar amb l'EC2 de la subxarxa pública. Amb l'opció -A, les claus es mantenen en memòria i no es necessari utilitzar el -i indicant-li el fitxer .pem
+```
+ssh -A ec2-user@direccióIpPublica
+```
+
+- Una vegada connectats a la instància pública, des d'ella, podrem connectarnos a la instància de la subxarxa privada utilitzant la seua direcció IP privada
+```
+ssh -A ec2-user@direccióIpPrivada
+```
+
+
+
+
 
 ---
 
@@ -178,8 +230,71 @@ Pots trobar a l'apartat [d'instruccions d'interés](instruccions.md) un pas a pa
 
 Si ho aconseguixes, tindràs una infraestructura web protegida simple, dinàmica, protegida i resilient.
 
+!!! tip "Vídeo a Aules"
+    Tens un vídeo a Aules amb un pas a pas de la pràctica.
+
 ---
 
-## Pràctica 4 - 
+## Pràctica 4 - Funció Lambda
+
+En aquesta pràctica crearem una funció Lambda molt simple, la invocarem manualment des del consola (test) i consultarem els logs per comprendre el cicle de vida d’una invocació.
+
+### 1. Crear la funció
+
+- Lambda->Create function
+    - **Function Name**: Li posem un nom a la funció. *hello_world_lab* (per exemple)
+    - **Runtime**: Elegim el llenguatge en el que volem programar la funció. Gastarem Node.js (per exemple)
+    - **Execution Role**: Triarem un dels existents del laboratori.
 
 
+<img src="../../assets/u3/p4_1.png" alt="p4_1" class="centered-image-80"/>
+
+
+### 2. Codi de la funció
+
+- Des de la pestanya de *Code*, escriurem el codi associat a la nostra funció. Podem copiar i pegar el següent fragment.
+
+```
+export const handler = async (event) => {
+  console.log("Lambda invocada amb l'event:", JSON.stringify(event));
+  return {
+      statusCode: 200,
+      body: "Hola des de Lambda! Funció 'hello_world_lab' executada correctament."
+  };
+};
+```
+
+Aquest codi el que fa es quan rep un event, escriu al log el missatge "Lambda invocada..." i torna al client que l'ha cridat un JSON amb codi 200 i com a com un missatge per dir-li que s'ha executat correctament.
+
+<img src="../../assets/u3/p4_2.png" alt="p4_2" class="centered-image-80"/>
+
+Per a desplegar la funció, li donarem al botó *Deploy*
+
+<img src="../../assets/u3/p4_3.png" alt="p4_2" class="centered-image-50"/>
+
+### 3. Test de la funció
+
+Des de la pestanya *Test*, crearem un nou event. Este event simularia el que llançaria la funció i podem (si volem), passar-li paràmetres en format JSON.
+
+<img src="../../assets/u3/p4_4.png" alt="p4_4" class="centered-image-80"/>
+
+I una vegada tot configurat, li donem al botó *Test* i si tot ha anat bé, ens mostrarà el següent missatge (o similar):
+
+<img src="../../assets/u3/p4_5.png" alt="p4_5" class="centered-image-80"/>
+
+On podem comprovar que ens està tornant en el que havíem programat a la nostra funció.
+
+
+### 4. Revisió dels logs
+
+Els logs són sempre molt importants per entendre el cicle de vida i els possibles errors que ens dona un servei o aplicació. En aquest cas, al mateix missatge d'èxit, també ens apareix els logs que s'han generat i podem revisar que el que haviem escrit al *console.log* apareix al log del sistema junt a altra informació important.
+
+<img src="../../assets/u3/p4_6.png" alt="p4_6" class="centered-image-80"/>
+
+Lambda escriu tots els logs a *CloudWatch*, servei de monitorització que s'estudiarà a la unitat 6. Per revisar-ho podem accedir al servei i obrir *Log Groups*.
+
+<img src="../../assets/u3/p4_7.png" alt="p4_7" class="centered-image-80"/>
+
+Podem observar con un d'ells és el del Lamba que acabe de crear. Si accedisc a ell i consulte l'últim *Log Stream* disponible, trobaré el log generats per aquest servei en la seua última execució, es a dir, la que hem realitzat nosaltres.
+
+<img src="../../assets/u3/p4_8.png" alt="p4_8" class="centered-image-80"/>
