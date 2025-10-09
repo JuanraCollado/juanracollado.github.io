@@ -767,6 +767,33 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#ip-elastica-elastic-ip" class="md-nav__link">
+    <span class="md-ellipsis">
+      IP elàstica (Elastic IP)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nat-gateway-network-address-translation" class="md-nav__link">
+    <span class="md-ellipsis">
+      NAT Gateway (Network Address Translation)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#grups-de-seguretat-sg-i-nacls" class="md-nav__link">
     <span class="md-ellipsis">
       Grups de seguretat (SG) i NACL's
@@ -1098,6 +1125,33 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#ip-elastica-elastic-ip" class="md-nav__link">
+    <span class="md-ellipsis">
+      IP elàstica (Elastic IP)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nat-gateway-network-address-translation" class="md-nav__link">
+    <span class="md-ellipsis">
+      NAT Gateway (Network Address Translation)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#grups-de-seguretat-sg-i-nacls" class="md-nav__link">
     <span class="md-ellipsis">
       Grups de seguretat (SG) i NACL's
@@ -1248,6 +1302,7 @@ Sense un Internet Gateway, les VPC's no tenen accés a Internet.</p>
 <p>La VPC que ve per defecte en AWS sí que ens permet accés a internet perquè <strong>ja te un IGW adjunt</strong>, no hem hagut de crear-lo explicitament però sí que està.</p>
 </div>
 <p>Els IGW van associats als VPC per possibilitar-los la comunicació a internet (que els permeta no vol dir que ho tinguen, cal habilitar-ho també a les instàncies.)</p>
+<p><img src="../../assets/u3/u3_4.png" alt="u3_4" class="centered-image-50"/></p>
 <p>Per poder fer-ho, cada subxarxa d'AWS té associada una <em>Route table</em> que determinen com trauen el tràfic. Molt similar a l'enrutament que coneguem del curs passat.</p>
 <p>Les taules de rutes (route tables) defineixen quin “destí” (CIDR) es dirigeix a quin “objectiu” (porta de sortida):</p>
 <ul>
@@ -1262,9 +1317,149 @@ Sense un Internet Gateway, les VPC's no tenen accés a Internet.</p>
 <p class="admonition-title">Pràctica sugerida</p>
 <p>En aquest punt dels continguts, es recomana fer la <a href="../u3_practiques/">pràctica 1 de la unitat 3</a>.</p>
 </div>
+<hr />
+<h2 id="ip-elastica-elastic-ip">IP elàstica (Elastic IP)</h2>
+<p>Una Elastic IP (EIP) és una adreça IP pública estàtica assignada a la teua compte d’AWS.
+A diferència de les IP públiques normals que s’assignen automàticament a les instàncies EC2 (i que canvien cada vegada que les pares o elimines), una IP elàstica es manté constant fins que tu l'alliberes manualment.</p>
+<p><strong>Per què són útils?</strong></p>
+<p>Les IP elàstiques resulten molt útils quan vols:</p>
+<ul>
+<li>
+<p>Tindre una IP pública fixa per a una instància o servei.</p>
+</li>
+<li>
+<p>Substituir una instància sense canviar la seua adreça pública (pots desassociar-la d’una instància i associar-la a una altra).</p>
+</li>
+<li>
+<p>Associar-la a una NAT Gateway, ja que aquesta necessita una IP pública estàtica per a eixir a Internet.</p>
+</li>
+</ul>
+<p>Això permet mantindre la connectivitat externa estable, per exemple si tens un domini, una API o un servei que depén d’una IP concreta.</p>
+<p><strong>Funcionament bàsic</strong></p>
+<p>Quan crees una Elastic IP:</p>
+<ul>
+<li>
+<p>AWS te n’assigna una i la reserva per al teu compte.</p>
+</li>
+<li>
+<p>Pots associar-la a una instància EC2, a una NAT Gateway o a altres serveis.</p>
+</li>
+<li>
+<p>Aquesta adreça es manté associada fins que la desassocies o l'alliberes.</p>
+</li>
+</ul>
+<div class="admonition danger">
+<p class="admonition-title">IMPORTANT 🤑</p>
+<p>La IP elàstica consumix diners soles pel fet d'existir, encara que no estiga associada a cap recurs.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Tipus d’adreça</th>
+<th>Canvia al reiniciar EC2</th>
+<th>Es pot reassignar</th>
+<th>Cost si està inactiva</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IP pública automàtica</td>
+<td>✅ Sí</td>
+<td>❌ No</td>
+<td>❌ No</td>
+</tr>
+<tr>
+<td>Elastic IP</td>
+<td>❌ No</td>
+<td>✅ Sí</td>
+<td>✅ Sí (si està lliure)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Creació i assignació d'una IP Elàstica</strong></p>
+<ul>
+<li>Podem crear la IP elàstica tant des de EC2 com des de VPC. Alhora, també es pot crear la IP elàstica durant la creació de certs servicis com la NAT Gateway que s'estudia més endavant.</li>
+<li>Seleccionarem l'opció <em>Allocate Elastic IP</em> i deixarem tot per defecte i li donarem a crear</li>
+<li>
+<p>Una vegada creada, es pot assignar a recursos com el EC2, per exemple.</p>
+<ul>
+<li>Desde la secció de les IP elàstiques, seleccionem la IP que volem assignar</li>
+<li>Actions-&gt;Associate Elastic IP Address</li>
+</ul>
+<p><img src="../../assets/u3/u3_5.png" alt="u3_5" class="centered-image-80"/></p>
+<ul>
+<li>Seleccionem la instància o la interfície de xarxa a la que li volem assignar la IP</li>
+<li>Deixem l'adreça privada que ve per defecte. </li>
+<li>Si volem que després puga ser reassociada a altre recurs, marquem l'opció.</li>
+<li>Guardem els canvis.</li>
+</ul>
+<h2 id="_1"><img src="../../assets/u3/u3_6.png" alt="u3_6" class="centered-image-80"/></h2>
+<h2 id="nat-gateway-network-address-translation">NAT Gateway (Network Address Translation)</h2>
+</li>
+</ul>
+<p>Una NAT Gateway és un component que permet que les instàncies dins de subxarxes privades puguen accedir a Internet, però sense que aquestes instàncies siguen accessibles des de fora.
+Això és molt útil quan volem que un servidor de la subxarxa privada descarregue actualitzacions, paquets o programes (per exemple, instal·lar MySQL), però sense exposar-lo directament a Internet amb una IP pública.</p>
+<p><strong>Diferència amb l’Internet Gateway</strong></p>
+<ul>
+<li>
+<p>Internet Gateway (IGW): dona accés a Internet a subxarxes públiques (si les instàncies tenen IP pública).</p>
+</li>
+<li>
+<p>NAT Gateway: dona accés a Internet a subxarxes privades, però de forma unidireccional (les instàncies poden eixir a Internet, però Internet no pot iniciar connexions cap a elles).</p>
+</li>
+</ul>
+<p><strong>Funcionament bàsic</strong></p>
+<p>La NAT Gateway s’ubica dins d’una subxarxa pública i utilitza una Elastic IP per identificar-se davant d’Internet.
+Les instàncies de la subxarxa privada, quan volen eixir a Internet, redirigeixen el tràfic cap a la NAT Gateway. Aquesta fa la traducció i envia el tràfic cap a fora a través de l’IGW.</p>
+<p>D’aquesta manera:</p>
+<ul>
+<li>
+<p>Les instàncies de la subxarxa privada tenen connexió a Internet.</p>
+</li>
+<li>
+<p>No necessiten IP pública pròpia.</p>
+</li>
+<li>
+<p>No són accessibles des de l’exterior, millorant la seguretat.</p>
+</li>
+</ul>
+<p><img src="../../assets/u3/u3_3.png" alt="u3_3" class="centered-image-50"/></p>
+<p><strong>Taules de rutes i NAT Gateway</strong></p>
+<p>Igual que amb l’IGW, les route tables són fonamentals:</p>
+<ul>
+<li>
+<p>La subxarxa pública tindrà una ruta 0.0.0.0/0 → IGW (com ja hem vist).</p>
+</li>
+<li>
+<p>La subxarxa privada tindrà una ruta 0.0.0.0/0 → NAT Gateway (apareixerà com a nat-xxx).</p>
+</li>
+</ul>
+<p>Amb aquesta configuració, el tràfic cap a Internet des de la subxarxa privada no ix directament, sinó que passa primer per la NAT Gateway, que ja està en una subxarxa pública amb connexió a l’IGW.</p>
+<p><strong>Exemple pràctic</strong></p>
+<ul>
+<li>
+<p>EC2 de la subxarxa privada vol instal·lar MySQL:</p>
+</li>
+<li>
+<p>Fa la petició a Internet.</p>
+</li>
+<li>
+<p>La ruta 0.0.0.0/0 la redirigeix a la NAT Gateway.</p>
+</li>
+<li>
+<p>La NAT Gateway envia la petició cap a Internet a través de l’IGW.</p>
+</li>
+<li>
+<p>La resposta torna per la mateixa via, però l’EC2 privat mai ha quedat exposat.</p>
+</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Pràctica sugerida</p>
+<p>En aquest punt dels continguts, es recomana fer la <a href="../u3_practiques/">pràctica 2 de la unitat 3</a>.</p>
+</div>
 <div class="admonition tip">
 <p class="admonition-title">Curs AWS Academy Cloud Foundations </p>
-<p>Una vegada feta les pràctica 1 s'ha de realitzar el mòdul 5 fins al laboratori 2 (<em>Redes y entrega de contenido</em>) del curs d' <em>AWS Academy Cloud Foundations</em>.</p>
+<p>Una vegada feta les pràctica 2 s'ha de realitzar el mòdul 5 fins al laboratori 2 (<em>Redes y entrega de contenido</em>) del curs d' <em>AWS Academy Cloud Foundations</em>.</p>
 </div>
 <hr />
 <h2 id="grups-de-seguretat-sg-i-nacls">Grups de seguretat (SG) i NACL's</h2>
@@ -1380,7 +1575,7 @@ Sense un Internet Gateway, les VPC's no tenen accés a Internet.</p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">Pràctica sugerida</p>
-<p>En aquest punt dels continguts, es recomana fer la <a href="../u3_practiques/">pràctica 2 de la unitat 3</a>.</p>
+<p>En aquest punt dels continguts, es recomana fer la <a href="../u3_practiques/">pràctica 3 i 4 de la unitat 3</a>.</p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">Entregable</p>
@@ -1445,11 +1640,11 @@ Sense un Internet Gateway, les VPC's no tenen accés a Internet.</p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">Pràctica sugerida</p>
-<p>En aquest punt dels continguts, es recomana fer la <a href="../u3_practiques/">pràctica 4 de la unitat 3</a>.</p>
+<p>En aquest punt dels continguts, es recomana fer la <a href="../u3_practiques/">pràctica 5 de la unitat 3</a>.</p>
 </div>
 <div class="admonition tip">
 <p class="admonition-title">Curs AWS Academy Cloud Foundations </p>
-<p>Una vegada feta les pràctica 4 s'ha de realitzar la secció 7 i l'activitat que la segueix del mòdul 6 (<em>Informàtica</em>) del curs d' <em>AWS Academy Cloud Foundations</em>.</p>
+<p>Una vegada feta les pràctica 5 s'ha de realitzar la secció 7 i l'activitat que la segueix del mòdul 6 (<em>Informàtica</em>) del curs d' <em>AWS Academy Cloud Foundations</em>.</p>
 </div>
 
 
@@ -1496,6 +1691,14 @@ Sense un Internet Gateway, les VPC's no tenen accés a Internet.</p>
 </div>
       
         <div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener" title="CC BY 4.0" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="m245.83 214.87-33.22 17.28c-9.43-19.58-25.24-19.93-27.46-19.93-22.13 0-33.22 14.61-33.22 43.84 0 23.57 9.21 43.84 33.22 43.84 14.47 0 24.65-7.09 30.57-21.26l30.55 15.5c-6.17 11.51-25.69 38.98-65.1 38.98-22.6 0-73.96-10.32-73.96-77.05 0-58.69 43-77.06 72.63-77.06 30.72-.01 52.7 11.95 65.99 35.86m143.05 0-32.78 17.28c-9.5-19.77-25.72-19.93-27.9-19.93-22.14 0-33.22 14.61-33.22 43.84 0 23.55 9.23 43.84 33.22 43.84 14.45 0 24.65-7.09 30.54-21.26l31 15.5c-2.1 3.75-21.39 38.98-65.09 38.98-22.69 0-73.96-9.87-73.96-77.05 0-58.67 42.97-77.06 72.63-77.06 30.71-.01 52.58 11.95 65.56 35.86M247.56 8.05C104.74 8.05 0 123.11 0 256.05c0 138.49 113.6 248 247.56 248 129.93 0 248.44-100.87 248.44-248 0-137.87-106.62-248-248.44-248m.87 450.81c-112.54 0-203.7-93.04-203.7-202.81 0-105.42 85.43-203.27 203.72-203.27 112.53 0 202.82 89.46 202.82 203.26-.01 121.69-99.68 202.82-202.84 202.82"/></svg>
+    </a>
   
     
     
