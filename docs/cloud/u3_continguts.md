@@ -44,6 +44,9 @@ Sense un Internet Gateway, les VPC's no tenen accés a Internet.
 
 Els IGW van associats als VPC per possibilitar-los la comunicació a internet (que els permeta no vol dir que ho tinguen, cal habilitar-ho també a les instàncies.)
 
+<img src="../../assets/u3/u3_4.png" alt="u3_4" class="centered-image-50"/>
+
+
 Per poder fer-ho, cada subxarxa d'AWS té associada una *Route table* que determinen com trauen el tràfic. Molt similar a l'enrutament que coneguem del curs passat.
 
 Les taules de rutes (route tables) defineixen quin “destí” (CIDR) es dirigeix a quin “objectiu” (porta de sortida):
@@ -55,8 +58,114 @@ Les taules de rutes (route tables) defineixen quin “destí” (CIDR) es dirige
 !!! tip "Pràctica sugerida"
     En aquest punt dels continguts, es recomana fer la [pràctica 1 de la unitat 3](u3_practiques.md).
 
+---
+## IP elàstica (Elastic IP)
+
+Una Elastic IP (EIP) és una adreça IP pública estàtica assignada a la teua compte d’AWS.
+A diferència de les IP públiques normals que s’assignen automàticament a les instàncies EC2 (i que canvien cada vegada que les pares o elimines), una IP elàstica es manté constant fins que tu l'alliberes manualment.
+
+**Per què són útils?**
+
+Les IP elàstiques resulten molt útils quan vols:
+
+- Tindre una IP pública fixa per a una instància o servei.
+
+- Substituir una instància sense canviar la seua adreça pública (pots desassociar-la d’una instància i associar-la a una altra).
+
+- Associar-la a una NAT Gateway, ja que aquesta necessita una IP pública estàtica per a eixir a Internet.
+
+Això permet mantindre la connectivitat externa estable, per exemple si tens un domini, una API o un servei que depén d’una IP concreta.
+
+**Funcionament bàsic**
+
+Quan crees una Elastic IP:
+
+- AWS te n’assigna una i la reserva per al teu compte.
+
+- Pots associar-la a una instància EC2, a una NAT Gateway o a altres serveis.
+
+- Aquesta adreça es manté associada fins que la desassocies o l'alliberes.
+
+!!! danger "IMPORTANT 🤑"
+    La IP elàstica consumix diners soles pel fet d'existir, encara que no estiga associada a cap recurs.
+
+
+| Tipus d’adreça        | Canvia al reiniciar EC2 | Es pot reassignar | Cost si està inactiva |
+| --------------------- | ----------------------- | ----------------- | --------------------- |
+| IP pública automàtica | ✅ Sí                    | ❌ No              | ❌ No                  |
+| Elastic IP            | ❌ No                    | ✅ Sí              | ✅ Sí (si està lliure) |
+
+**Creació i assignació d'una IP Elàstica**
+
+- Podem crear la IP elàstica tant des de EC2 com des de VPC. Alhora, també es pot crear la IP elàstica durant la creació de certs servicis com la NAT Gateway que s'estudia més endavant.
+- Seleccionarem l'opció *Allocate Elastic IP* i deixarem tot per defecte i li donarem a crear
+- Una vegada creada, es pot assignar a recursos com el EC2, per exemple.
+    - Desde la secció de les IP elàstiques, seleccionem la IP que volem assignar
+    - Actions->Associate Elastic IP Address
+
+    <img src="../../assets/u3/u3_5.png" alt="u3_5" class="centered-image-80"/>
+
+    - Seleccionem la instància o la interfície de xarxa a la que li volem assignar la IP
+    - Deixem l'adreça privada que ve per defecte. 
+    - Si volem que després puga ser reassociada a altre recurs, marquem l'opció.
+    - Guardem els canvis.
+
+    <img src="../../assets/u3/u3_6.png" alt="u3_6" class="centered-image-80"/>
+---
+## NAT Gateway (Network Address Translation)
+
+Una NAT Gateway és un component que permet que les instàncies dins de subxarxes privades puguen accedir a Internet, però sense que aquestes instàncies siguen accessibles des de fora.
+Això és molt útil quan volem que un servidor de la subxarxa privada descarregue actualitzacions, paquets o programes (per exemple, instal·lar MySQL), però sense exposar-lo directament a Internet amb una IP pública.
+
+**Diferència amb l’Internet Gateway**
+
+- Internet Gateway (IGW): dona accés a Internet a subxarxes públiques (si les instàncies tenen IP pública).
+
+- NAT Gateway: dona accés a Internet a subxarxes privades, però de forma unidireccional (les instàncies poden eixir a Internet, però Internet no pot iniciar connexions cap a elles).
+
+**Funcionament bàsic**
+
+La NAT Gateway s’ubica dins d’una subxarxa pública i utilitza una Elastic IP per identificar-se davant d’Internet.
+Les instàncies de la subxarxa privada, quan volen eixir a Internet, redirigeixen el tràfic cap a la NAT Gateway. Aquesta fa la traducció i envia el tràfic cap a fora a través de l’IGW.
+
+D’aquesta manera:
+
+- Les instàncies de la subxarxa privada tenen connexió a Internet.
+
+- No necessiten IP pública pròpia.
+
+- No són accessibles des de l’exterior, millorant la seguretat.
+
+<img src="../../assets/u3/u3_3.png" alt="u3_3" class="centered-image-50"/>
+
+
+**Taules de rutes i NAT Gateway**
+
+Igual que amb l’IGW, les route tables són fonamentals:
+
+- La subxarxa pública tindrà una ruta 0.0.0.0/0 → IGW (com ja hem vist).
+
+- La subxarxa privada tindrà una ruta 0.0.0.0/0 → NAT Gateway (apareixerà com a nat-xxx).
+
+Amb aquesta configuració, el tràfic cap a Internet des de la subxarxa privada no ix directament, sinó que passa primer per la NAT Gateway, que ja està en una subxarxa pública amb connexió a l’IGW.
+
+**Exemple pràctic**
+
+- EC2 de la subxarxa privada vol instal·lar MySQL:
+
+- Fa la petició a Internet.
+
+- La ruta 0.0.0.0/0 la redirigeix a la NAT Gateway.
+
+- La NAT Gateway envia la petició cap a Internet a través de l’IGW.
+
+- La resposta torna per la mateixa via, però l’EC2 privat mai ha quedat exposat.
+
+!!! tip "Pràctica sugerida"
+    En aquest punt dels continguts, es recomana fer la [pràctica 2 de la unitat 3](u3_practiques.md).
+
 !!! tip "Curs AWS Academy Cloud Foundations "
-    Una vegada feta les pràctica 1 s'ha de realitzar el mòdul 5 fins al laboratori 2 (*Redes y entrega de contenido*) del curs d' *AWS Academy Cloud Foundations*.
+    Una vegada feta les pràctica 2 s'ha de realitzar el mòdul 5 fins al laboratori 2 (*Redes y entrega de contenido*) del curs d' *AWS Academy Cloud Foundations*.
 
 ---
 ## Grups de seguretat (SG) i NACL's
@@ -120,7 +229,7 @@ El més recomanable és utilitzar ambdós mecanismes: SG per protegir cada inst�
     Dibuixa com seria aquesta infraestructura. Per fer-ho, pots gastar [draw.io](https://app.diagrams.net/).
 
 !!! tip "Pràctica sugerida"
-    En aquest punt dels continguts, es recomana fer la [pràctica 2 de la unitat 3](u3_practiques.md).
+    En aquest punt dels continguts, es recomana fer la [pràctica 3 i 4 de la unitat 3](u3_practiques.md).
 
 !!! tip "Entregable"
     En aquest punt es recomana realitzar l'exercici 1 de l'entregable d'aquesta unitat disponile a Aules.
@@ -181,7 +290,7 @@ Quan Lambda necessita accedir a altres serveis (per exemple, escriure en CloudWa
     Com que AWS Academy no ens permet crear nous rols IAM, gastarem els que du per defecte el laboratori.
 
 !!! tip "Pràctica sugerida"
-    En aquest punt dels continguts, es recomana fer la [pràctica 4 de la unitat 3](u3_practiques.md).
+    En aquest punt dels continguts, es recomana fer la [pràctica 5 de la unitat 3](u3_practiques.md).
 
 !!! tip "Curs AWS Academy Cloud Foundations "
-    Una vegada feta les pràctica 4 s'ha de realitzar la secció 7 i l'activitat que la segueix del mòdul 6 (*Informàtica*) del curs d' *AWS Academy Cloud Foundations*.
+    Una vegada feta les pràctica 5 s'ha de realitzar la secció 7 i l'activitat que la segueix del mòdul 6 (*Informàtica*) del curs d' *AWS Academy Cloud Foundations*.

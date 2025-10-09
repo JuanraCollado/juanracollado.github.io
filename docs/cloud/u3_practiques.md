@@ -104,7 +104,50 @@
 
 ---
 
-## Pràctica 2 - Ús de NACL's en AWS
+## Pràctica 2 - NAT Gateway
+
+La NAT Gateway es gasta per poder tindre accés des a Internet des d'una subxarxa privada (no té IP pública) sense exposar aquestos recursos a Internet.
+
+!!! danger "IMPORTANT 🤑"
+    La NAT Gateway consumix diners pel temps que està funcionant.
+
+Fer-ho és molt senzill:
+
+- Crearem el NAT Gateway desde VPC->NAT Gateway-> Create NAT Gateway
+    - Seleccionarem en quina subxarxa estarà inclós el NAT Gateway.
+
+    !!! info "IMPORTANT"
+        Un NAT Gateway sempre estarà dins d'una subxarxa pública amb accés a Internet
+
+- Seleccionarem una IP elàstica ja que aquesta és obligatòria. Si no tenim cap creada (que serà lo normal), seleccionem **Allocate  Elastic IP**.
+
+    !!! danger "IMPORTANT 🤑"
+        Recorda que la IP elàstica consumix diners soles pel fet d'existir, encara que no estiga associada a cap recurs.
+
+<img src="../../assets/u3/p3_2.png" alt="p3_2" class="centered-image-80"/>
+
+- Ara sols ens queda associar-la a la xarxa privada. Per fer-ho, cal  modificar la route table de la xarxa privada per fer que tot el tràfic cap a internet eixirà pel NAT Gateway que acabem de crear. Si no teníem cap route table associada a la xarxa privada, caldrà crear una nova. Si ja la teníem, caldrà modificar-la. En qualsevol dels casos, se'ns ha de quedar una ruta com a la VPC i altra ruta cap a Internet (0.0.0.0/0) que isca per la NAT Gateway
+    - Per a crear-la de 0:
+        - VPC->Route Table->Create Route Table
+        - Assignem la ruta a la subxarxa.
+    - Per a modificar la existent:
+        - VPC->Route Table->Routes->Edit Route
+
+<img src="../../assets/u3/p3_3.png" alt="p3_3" class="centered-image-80"/>
+
+
+!!! info "NAT Gateway ID"
+    Cal indicar el NAT Gateway ID que trobarem a la informació del recurs.
+
+Des d'aquest moment ja tindrem accés des de la subxarxa privada a Internet sense haver exposat aquest recurs a la xarxa externa.
+
+
+!!! info "No borrar aquesta pràctica"
+    La pràctica 3 partix de la pràctica 1 per tant s'aconsella no resetejar el laboratori encara.
+
+---
+
+## Pràctica 3 - Ús de NACL's en AWS
 
 En aquesta pràctica treballarem amb Network ACLs (NACLs), un mecanisme de seguretat a nivell de subxarxa dins d’una VPC.
 
@@ -112,7 +155,11 @@ Encara que ja has vist com protegir instàncies concretes amb Security Groups (S
 
 Partim de la següent configuració:
 
-<img src="../../assets/u3/p1_9.png" alt="p1_9" class="centered-image-80"/>
+<img src="../../assets/u3/p3_1.png" alt="p3_1" class="centered-image-80"/>
+
+!!! info "NAT Gateway"
+    La NAT Gateway és opcional. De moment no necessitem accés a Internet desde la subxarxa privada.
+
 
 - VPC Lab-VPC (CIDR 10.0.0.0/16  dues subxarxes).
     - Subnet pública: 10.0.1.0/24 amb IGW i una EC2 accessible amb IP pública.
@@ -218,7 +265,7 @@ ssh -A ec2-user@direccióIpPrivada
 
 ---
 
-## Pràctica 3 (opcional) - Servidor Web Apache + PHP + MySQL
+## Pràctica 4 (opcional) - Servidor Web Apache + PHP + MySQL
 
 Sobre una VPC nova, crea dos subxarxes públiques i una privada, cadascuna amb una EC2 amb Ubuntu dins.
 
@@ -235,7 +282,7 @@ Si ho aconseguixes, tindràs una infraestructura web protegida simple, dinàmica
 
 ---
 
-## Pràctica 4 - Funció Lambda
+## Pràctica 5 - Funció Lambda
 
 En aquesta pràctica crearem una funció Lambda molt simple, la invocarem manualment des del consola (test) i consultarem els logs per comprendre el cicle de vida d’una invocació.
 

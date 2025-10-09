@@ -93,6 +93,9 @@ plugins:
 # Personalización adicional
 extra:
   social:
+    - icon: fontawesome/brands/creative-commons
+      link: https://creativecommons.org/licenses/by/4.0/deed.es
+      name: CC BY 4.0
     - icon: fontawesome/brands/github
       link: https://github.com/JuanraCollado
     - icon: fontawesome/brands/linkedin

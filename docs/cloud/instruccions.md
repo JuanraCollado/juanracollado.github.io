@@ -31,6 +31,12 @@ sudo apt install -y php libapache2-mod-php php-mysql
 sudo systemctl restart apache2
 ```
 
+Una vegada instal·lat, podem crear un fitxer de prova *info.php* simplement per vore si el servidor processa correctament les instruccions php i accedir desde el navegador *http://IPSERVIDOR/info.php* o 
+```
+echo "<?php phpinfo(); ?>" | sudo tee /var/www/html/info.php
+```
+
+
 ## Instal·lació i configuració de MySQL sobre Ubuntu
 
 ```
