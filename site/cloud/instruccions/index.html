@@ -1061,6 +1061,9 @@ echo &quot;&lt;h1&gt;Benvingut a la meua web d&#39;Apache en Ubuntu en una EC2&l
 sudo apt install -y php libapache2-mod-php php-mysql
 sudo systemctl restart apache2
 </code></pre></div>
+<p>Una vegada instal·lat, podem crear un fitxer de prova <em>info.php</em> simplement per vore si el servidor processa correctament les instruccions php i accedir desde el navegador <em>http://IPSERVIDOR/info.php</em> o 
+<div class="highlight"><pre><span></span><code>echo &quot;&lt;?php phpinfo(); ?&gt;&quot; | sudo tee /var/www/html/info.php
+</code></pre></div></p>
 <h2 id="installacio-i-configuracio-de-mysql-sobre-ubuntu">Instal·lació i configuració de MySQL sobre Ubuntu</h2>
 <div class="highlight"><pre><span></span><code>sudo apt update -y
 sudo apt install -y mysql-server
@@ -1240,7 +1243,7 @@ sudo systemctl restart apache2
     
     
       
-      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.sections", "navigation.indexes", "navigation.tracking", null, "navigation.sections", "navigation.instant", "navigation.search.highlight", "navigation.search.suggest", "navigation.search", null, "navigation.top", "content.code.copy", "content.code.annotate", "content.code.highlight", "content.code.expand", "content.code.tabs", "header.autohide", "footer"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.sections", "navigation.indexes", "navigation.tracking", null, "navigation.sections", "navigation.instant", "navigation.search.highlight", "navigation.search.suggest", "navigation.search", null, "navigation.top", "content.code.copy", "content.code.annotate", "content.code.highlight", "content.code.expand", "content.code.tabs", "header.autohide"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.56ea9cef.min.js"></script>

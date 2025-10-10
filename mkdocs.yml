@@ -71,7 +71,10 @@ nav:
        - Continguts: cloud/u3_continguts.md  
        - Pràctiques: cloud/u3_practiques.md
 
-    - Intruccions d'interés: cloud/instruccions.md 
+    - Intruccions d'interés: 
+        - Ubuntu: cloud/instruccions_ubuntu.md 
+        - Linux AMI: cloud/instruccions_linuxami.md 
+
     - Enllaços d'interés: cloud/links.md 
   - Material de suport: 
         - Repàs de xarxes: suport/repasXarxes.md 

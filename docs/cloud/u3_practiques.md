@@ -273,7 +273,7 @@ Sobre una VPC nova, crea dos subxarxes públiques i una privada, cadascuna amb u
 - L'altra subxarxa pública serà per el servidor web i permetrà les connexions HTTP de tots i el SSH sols des del bastió. Aquest servidor web tindrà instal·lat un Apache+PHP.
 - La subxarxa privada tindrà el servidor de base de dades amb un mysql al qual sols es podrà accedir desde el servidor web al port de la BBDD (3306).
 
-Pots trobar a l'apartat [d'instruccions d'interés](instruccions.md) un pas a pas sobre com instal·lar Apache+PHP, com instal·lar el servidor de base de dades MySQL, com connectar ambdues instàncies i com fer-ho des de PHP.
+Pots trobar a l'apartat [d'instruccions d'interés](instruccions_ubuntu.md) un pas a pas sobre com instal·lar Apache+PHP, com instal·lar el servidor de base de dades MySQL, com connectar ambdues instàncies i com fer-ho des de PHP.
 
 Si ho aconseguixes, tindràs una infraestructura web protegida simple, dinàmica, protegida i resilient.
 

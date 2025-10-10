@@ -804,13 +804,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#practica-2-us-de-nacls-en-aws" class="md-nav__link">
+  <a href="#practica-2-nat-gateway" class="md-nav__link">
     <span class="md-ellipsis">
-      Pràctica 2 - Ús de NACL's en AWS
+      Pràctica 2 - NAT Gateway
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Pràctica 2 - Ús de NACL&#39;s en AWS">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practica-3-us-de-nacls-en-aws" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pràctica 3 - Ús de NACL's en AWS
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pràctica 3 - Ús de NACL&#39;s en AWS">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -870,22 +879,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#practica-3-opcional-servidor-web-apache-php-mysql" class="md-nav__link">
+  <a href="#practica-4-opcional-servidor-web-apache-php-mysql" class="md-nav__link">
     <span class="md-ellipsis">
-      Pràctica 3 (opcional) - Servidor Web Apache + PHP + MySQL
+      Pràctica 4 (opcional) - Servidor Web Apache + PHP + MySQL
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#practica-4-funcio-lambda" class="md-nav__link">
+  <a href="#practica-5-funcio-lambda" class="md-nav__link">
     <span class="md-ellipsis">
-      Pràctica 4 - Funció Lambda
+      Pràctica 5 - Funció Lambda
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Pràctica 4 - Funció Lambda">
+    <nav class="md-nav" aria-label="Pràctica 5 - Funció Lambda">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1161,13 +1170,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#practica-2-us-de-nacls-en-aws" class="md-nav__link">
+  <a href="#practica-2-nat-gateway" class="md-nav__link">
     <span class="md-ellipsis">
-      Pràctica 2 - Ús de NACL's en AWS
+      Pràctica 2 - NAT Gateway
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Pràctica 2 - Ús de NACL&#39;s en AWS">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practica-3-us-de-nacls-en-aws" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pràctica 3 - Ús de NACL's en AWS
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Pràctica 3 - Ús de NACL&#39;s en AWS">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1227,22 +1245,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#practica-3-opcional-servidor-web-apache-php-mysql" class="md-nav__link">
+  <a href="#practica-4-opcional-servidor-web-apache-php-mysql" class="md-nav__link">
     <span class="md-ellipsis">
-      Pràctica 3 (opcional) - Servidor Web Apache + PHP + MySQL
+      Pràctica 4 (opcional) - Servidor Web Apache + PHP + MySQL
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#practica-4-funcio-lambda" class="md-nav__link">
+  <a href="#practica-5-funcio-lambda" class="md-nav__link">
     <span class="md-ellipsis">
-      Pràctica 4 - Funció Lambda
+      Pràctica 5 - Funció Lambda
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Pràctica 4 - Funció Lambda">
+    <nav class="md-nav" aria-label="Pràctica 5 - Funció Lambda">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1420,11 +1438,67 @@
 <p>La pràctica 2 partix de la pràctica 1 per tant s'aconsella no resetejar el laboratori encara.</p>
 </div>
 <hr />
-<h2 id="practica-2-us-de-nacls-en-aws">Pràctica 2 - Ús de NACL's en AWS</h2>
+<h2 id="practica-2-nat-gateway">Pràctica 2 - NAT Gateway</h2>
+<p>La NAT Gateway es gasta per poder tindre accés des a Internet des d'una subxarxa privada (no té IP pública) sense exposar aquestos recursos a Internet.</p>
+<div class="admonition danger">
+<p class="admonition-title">IMPORTANT 🤑</p>
+<p>La NAT Gateway consumix diners pel temps que està funcionant.</p>
+</div>
+<p>Fer-ho és molt senzill:</p>
+<ul>
+<li>
+<p>Crearem el NAT Gateway desde VPC-&gt;NAT Gateway-&gt; Create NAT Gateway</p>
+<ul>
+<li>Seleccionarem en quina subxarxa estarà inclós el NAT Gateway.</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">IMPORTANT</p>
+<p>Un NAT Gateway sempre estarà dins d'una subxarxa pública amb accés a Internet</p>
+</div>
+</li>
+<li>
+<p>Seleccionarem una IP elàstica ja que aquesta és obligatòria. Si no tenim cap creada (que serà lo normal), seleccionem <strong>Allocate  Elastic IP</strong>.</p>
+<div class="admonition danger">
+<p class="admonition-title">IMPORTANT 🤑</p>
+<p>Recorda que la IP elàstica consumix diners soles pel fet d'existir, encara que no estiga associada a cap recurs.</p>
+</div>
+</li>
+</ul>
+<p><img src="../../assets/u3/p3_2.png" alt="p3_2" class="centered-image-80"/></p>
+<ul>
+<li>Ara sols ens queda associar-la a la xarxa privada. Per fer-ho, cal  modificar la route table de la xarxa privada per fer que tot el tràfic cap a internet eixirà pel NAT Gateway que acabem de crear. Si no teníem cap route table associada a la xarxa privada, caldrà crear una nova. Si ja la teníem, caldrà modificar-la. En qualsevol dels casos, se'ns ha de quedar una ruta com a la VPC i altra ruta cap a Internet (0.0.0.0/0) que isca per la NAT Gateway<ul>
+<li>Per a crear-la de 0:<ul>
+<li>VPC-&gt;Route Table-&gt;Create Route Table</li>
+<li>Assignem la ruta a la subxarxa.</li>
+</ul>
+</li>
+<li>Per a modificar la existent:<ul>
+<li>VPC-&gt;Route Table-&gt;Routes-&gt;Edit Route</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p><img src="../../assets/u3/p3_3.png" alt="p3_3" class="centered-image-80"/></p>
+<div class="admonition info">
+<p class="admonition-title">NAT Gateway ID</p>
+<p>Cal indicar el NAT Gateway ID que trobarem a la informació del recurs.</p>
+</div>
+<p>Des d'aquest moment ja tindrem accés des de la subxarxa privada a Internet sense haver exposat aquest recurs a la xarxa externa.</p>
+<div class="admonition info">
+<p class="admonition-title">No borrar aquesta pràctica</p>
+<p>La pràctica 3 partix de la pràctica 1 per tant s'aconsella no resetejar el laboratori encara.</p>
+</div>
+<hr />
+<h2 id="practica-3-us-de-nacls-en-aws">Pràctica 3 - Ús de NACL's en AWS</h2>
 <p>En aquesta pràctica treballarem amb Network ACLs (NACLs), un mecanisme de seguretat a nivell de subxarxa dins d’una VPC.</p>
 <p>Encara que ja has vist com protegir instàncies concretes amb Security Groups (SG), aquests s’apliquen únicament als punts finals (instàncies). Ara, amb els NACLs, aplicarem una segona capa de seguretat que controla el tràfic per a totes les instàncies d’una subxarxa, independentment del seu SG.</p>
 <p>Partim de la següent configuració:</p>
-<p><img src="../../assets/u3/p1_9.png" alt="p1_9" class="centered-image-80"/></p>
+<p><img src="../../assets/u3/p3_1.png" alt="p3_1" class="centered-image-80"/></p>
+<div class="admonition info">
+<p class="admonition-title">NAT Gateway</p>
+<p>La NAT Gateway és opcional. De moment no necessitem accés a Internet desde la subxarxa privada.</p>
+</div>
 <ul>
 <li>VPC Lab-VPC (CIDR 10.0.0.0/16  dues subxarxes).<ul>
 <li>Subnet pública: 10.0.1.0/24 amb IGW i una EC2 accessible amb IP pública.</li>
@@ -1516,7 +1590,7 @@ El NACL pot actuar com un tallafocs de subnet: encara que algú erròniament obr
 </li>
 </ul>
 <hr />
-<h2 id="practica-3-opcional-servidor-web-apache-php-mysql">Pràctica 3 (opcional) - Servidor Web Apache + PHP + MySQL</h2>
+<h2 id="practica-4-opcional-servidor-web-apache-php-mysql">Pràctica 4 (opcional) - Servidor Web Apache + PHP + MySQL</h2>
 <p>Sobre una VPC nova, crea dos subxarxes públiques i una privada, cadascuna amb una EC2 amb Ubuntu dins.</p>
 <ul>
 <li>Una subxarxa pública serà utilitzada com a bastió i permetrà les connexions SSH de tots.</li>
@@ -1530,7 +1604,7 @@ El NACL pot actuar com un tallafocs de subnet: encara que algú erròniament obr
 <p>Tens un vídeo a Aules amb un pas a pas de la pràctica.</p>
 </div>
 <hr />
-<h2 id="practica-4-funcio-lambda">Pràctica 4 - Funció Lambda</h2>
+<h2 id="practica-5-funcio-lambda">Pràctica 5 - Funció Lambda</h2>
 <p>En aquesta pràctica crearem una funció Lambda molt simple, la invocarem manualment des del consola (test) i consultarem els logs per comprendre el cicle de vida d’una invocació.</p>
 <h3 id="1-crear-la-funcio">1. Crear la funció</h3>
 <ul>
@@ -1661,7 +1735,7 @@ El NACL pot actuar com un tallafocs de subnet: encara que algú erròniament obr
     
     
       
-      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.sections", "navigation.indexes", "navigation.tracking", null, "navigation.sections", "navigation.instant", "navigation.search.highlight", "navigation.search.suggest", "navigation.search", null, "navigation.top", "content.code.copy", "content.code.annotate", "content.code.highlight", "content.code.expand", "content.code.tabs", "header.autohide", "footer"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.sections", "navigation.indexes", "navigation.tracking", null, "navigation.sections", "navigation.instant", "navigation.search.highlight", "navigation.search.suggest", "navigation.search", null, "navigation.top", "content.code.copy", "content.code.annotate", "content.code.highlight", "content.code.expand", "content.code.tabs", "header.autohide"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.56ea9cef.min.js"></script>
