@@ -223,5 +223,8 @@ Per enviar un fitxer des del nostre ordinador fins al servidor, tan sols hem de 
 
 <img src="../../assets/u2/p6_4.png" alt="captura p6_4" class="centered-image-50"/>
 
+!!! tip "Permisos"
+    Cal tenir en compte que els permisos a certes carpetes no ens permetrà menejar fitxers directament des del FTP. Per evitar aquest problema, podem enviar-ho a la carpeta personal i després menejar-ho des del terminal a la carpeta que dessitgem.
+
 ---
 

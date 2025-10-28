@@ -203,10 +203,10 @@ _Infraestructura global d’AWS - Font: salesforce_
 > Netflix, NASA, BMW, i moltes start-ups utilitzen AWS per al seu funcionament diari.
 
 ---
-!!! tip "Pràctica sugerida"
+!!! example "Pràctica sugerida"
     En aquest punt, es recomana fer les [pràctiques de la unitat 1](u1_practiques.md) per tindre un primer contacte amb la plataforma.
 
-!!! tip "Curs AWS Academy Cloud Foundations "
+!!! example "Curs AWS Academy Cloud Foundations "
     Una vegada dins d'AWS (cal fer les pràctiques abans), es recomana realitzar el mòdul 0 (*Introducción al curso*) i el mòdul 1 (*Información general sobre conceptos de la nube*) del curs de *AWS Academy Cloud Foundations*.
 
 

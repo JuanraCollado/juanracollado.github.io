@@ -55,7 +55,7 @@ Les taules de rutes (route tables) defineixen quin “destí” (CIDR) es dirige
 
 - La subxarxa privada pot tenir només rutes internes (cap a altres subnets).
 
-!!! tip "Pràctica sugerida"
+!!! example "Pràctica sugerida"
     En aquest punt dels continguts, es recomana fer la [pràctica 1 de la unitat 3](u3_practiques.md).
 
 ---
@@ -161,10 +161,10 @@ Amb aquesta configuració, el tràfic cap a Internet des de la subxarxa privada 
 
 - La resposta torna per la mateixa via, però l’EC2 privat mai ha quedat exposat.
 
-!!! tip "Pràctica sugerida"
+!!! example "Pràctica sugerida"
     En aquest punt dels continguts, es recomana fer la [pràctica 2 de la unitat 3](u3_practiques.md).
 
-!!! tip "Curs AWS Academy Cloud Foundations "
+!!! example "Curs AWS Academy Cloud Foundations "
     Una vegada feta les pràctica 2 s'ha de realitzar el mòdul 5 fins al laboratori 2 (*Redes y entrega de contenido*) del curs d' *AWS Academy Cloud Foundations*.
 
 ---
@@ -225,13 +225,13 @@ El més recomanable és utilitzar ambdós mecanismes: SG per protegir cada inst�
     - SG-DB: només permet MySQL (3306) des de SG-App.
     - NACL privada (db): segona capa que bloqueja qualsevol cosa que no siga 3306 des de la subnet app.
 
-!!! tip "Exercici sugerit"
+!!! example "Exercici sugerit"
     Dibuixa com seria aquesta infraestructura. Per fer-ho, pots gastar [draw.io](https://app.diagrams.net/).
 
-!!! tip "Pràctica sugerida"
+!!! example "Pràctica sugerida"
     En aquest punt dels continguts, es recomana fer la [pràctica 3 i 4 de la unitat 3](u3_practiques.md).
 
-!!! tip "Entregable"
+!!! example "Entregable"
     En aquest punt es recomana realitzar l'exercici 1 de l'entregable d'aquesta unitat disponile a Aules.
     
 ---
@@ -289,8 +289,8 @@ Quan Lambda necessita accedir a altres serveis (per exemple, escriure en CloudWa
 !!! info "Rol laboratori"
     Com que AWS Academy no ens permet crear nous rols IAM, gastarem els que du per defecte el laboratori.
 
-!!! tip "Pràctica sugerida"
+!!! example "Pràctica sugerida"
     En aquest punt dels continguts, es recomana fer la [pràctica 5 de la unitat 3](u3_practiques.md).
 
-!!! tip "Curs AWS Academy Cloud Foundations "
+!!! example "Curs AWS Academy Cloud Foundations "
     Una vegada feta les pràctica 5 s'ha de realitzar la secció 7 i l'activitat que la segueix del mòdul 6 (*Informàtica*) del curs d' *AWS Academy Cloud Foundations*.

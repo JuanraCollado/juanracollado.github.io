@@ -98,10 +98,10 @@ Quan desplegues serveis a AWS has de pensar:
 > - Per què creus que AWS ens deixa seleccionar la Regió i AZ però no el data center?
 > - Si tingueres una startup espanyola, en quina regió desplegaries i per què? I una ONG africana? I una empresa japonesa?
 
-!!! tip "Pràctica sugerida"
+!!! example "Pràctica sugerida"
     En aquest punt dels continguts, es recomana fer la [pràctica 1 de la unitat 2](u2_practiques.md).
 
-!!! tip "Curs AWS Academy Cloud Foundations "
+!!! example "Curs AWS Academy Cloud Foundations "
     En aquest punt es recomana realitzar el mòdul 3 (*Información general sobre la infraestructura global de AWS*) del curs d' *AWS Academy Cloud Foundations*.
 
 ---
@@ -243,10 +243,10 @@ Abans de crear la primera instància cal conèixer alguns termes:
 
 - **Volums EBS:** discs virtuals que s’associen a la instància per emmagatzemar dades.
 
-!!! tip "Pràctica sugerida"
+!!! example "Pràctica sugerida"
     En aquest punt dels continguts, es recomana fer la [pràctica 2 i la pràctica 3 de la unitat 2](u2_practiques.md) 
 
-!!! tip "Curs AWS Academy Cloud Foundations "
+!!! example "Curs AWS Academy Cloud Foundations "
     Una vegada fetes les pràctiques 2 i 3 de la U2, es recomana realitzar el mòdul 6 (*Informàtica*) del curs de *AWS Academy Cloud Foundations* fins a la secció 5. La realització del *Laboratorio 3* d'aquest mòdul és obligatòria (ho indica a l'entregable).
 
 ---
@@ -324,13 +324,13 @@ Menys utilitzades en entorns senzills, però útils per capes de seguretat addic
 
 - Monitoritzar amb CloudWatch i VPC Flow Logs (vist més endavant al curs).
 
-!!! tip "Pràctica sugerida"
+!!! example "Pràctica sugerida"
     En aquest punt dels continguts, es recomana fer la [pràctica 4 de la unitat 2](u2_practiques.md).
 
-!!! tip "Pràctica sugerida"
+!!! example "Pràctica sugerida"
     En aquest punt dels continguts, es recomana fer la [pràctica 5 i pràctica 6 de la unitat 2](u2_practiques.md).
 
-!!! tip "Entregable"
+!!! example "Entregable"
     Recorda que en Aules tens l'enunciat de l'exercici entregable.
 
 

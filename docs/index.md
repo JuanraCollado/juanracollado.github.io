@@ -18,7 +18,7 @@ Actualment sóc professor a l’IES Maria Enríquez de Gandia i també col·labo
 
 Alguns dels àmbits que més m’interessen són el cloud computing i la intel·ligència artificial, entre altres.
 
-Espere que este espai et siga útil tant si ets alumne/a que necessita materials, com si tens curiositat per algunes de les tecnologies que ací compartisc. 
+Espere que este espai et siga útil tant si eres alumne/a que necessita materials, com si tens curiositat per algunes de les tecnologies que ací compartisc. 
 
 Gràcies per la visita i benvingut/da! 🚀
 

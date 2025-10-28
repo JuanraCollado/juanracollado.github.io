@@ -70,6 +70,10 @@ nav:
     - U3 - Xarxes virtuals i serveis de còmput:
        - Continguts: cloud/u3_continguts.md  
        - Pràctiques: cloud/u3_practiques.md
+    - U4 - Emmagatzenament i bases de dades al núvol:
+       - Continguts: cloud/u4_continguts.md  
+       - Pràctiques: cloud/u4_practiques.md
+
 
     - Intruccions d'interés: 
         - Ubuntu: cloud/instruccions_ubuntu.md 
@@ -87,6 +91,7 @@ markdown_extensions:
   - pymdownx.highlight  # Resaltado de sintaxis
   - pymdownx.superfences  # Bloques de código mejorados
   - pymdownx.tabbed  # Contenido en pestañas
+
   
 # Plugins
 plugins:

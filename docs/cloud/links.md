@@ -9,3 +9,6 @@
 [Manual EC2](https://docs.aws.amazon.com/ec2/) 
 
 [Informació sobre certificacions AWS](https://aws.amazon.com/es/certification/) 
+
+[Referència per al disseny i de diagrames d'arquitectura AWS](https://aws.amazon.com/es/architecture/reference-architecture-diagrams/) 
+

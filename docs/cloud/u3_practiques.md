@@ -250,7 +250,7 @@ ssh-add -l
 ```
 
 - Ara ja sols ens queda connectar amb l'EC2 de la subxarxa pública. Amb l'opció -A, les claus es mantenen en memòria i no es necessari utilitzar el -i indicant-li el fitxer .pem
-```
+```bash
 ssh -A ec2-user@direccióIpPublica
 ```
 
@@ -301,7 +301,7 @@ En aquesta pràctica crearem una funció Lambda molt simple, la invocarem manual
 
 - Des de la pestanya de *Code*, escriurem el codi associat a la nostra funció. Podem copiar i pegar el següent fragment.
 
-```
+```python
 export const handler = async (event) => {
   console.log("Lambda invocada amb l'event:", JSON.stringify(event));
   return {
