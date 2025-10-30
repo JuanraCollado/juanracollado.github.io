@@ -18,7 +18,7 @@
         <link rel="prev" href="../u3_continguts/">
       
       
-        <link rel="next" href="../instruccions_ubuntu/">
+        <link rel="next" href="../u4_continguts/">
       
       
       <link rel="icon" href="../../assets/logos/favicon.ico">
@@ -271,6 +271,8 @@
   
     
     
+      
+        
       
         
       
@@ -986,7 +988,7 @@
   
   
   <span class="md-ellipsis">
-    Intruccions d'interés
+    U4 - Emmagatzenament i bases de dades al núvol
     
   </span>
   
@@ -996,6 +998,106 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            U4 - Emmagatzenament i bases de dades al núvol
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../u4_continguts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Continguts
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../u4_practiques/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Pràctiques
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Intruccions d'interés
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
             <span class="md-nav__icon md-icon"></span>
             Intruccions d'interés
           </label>
@@ -1657,7 +1759,7 @@ El NACL pot actuar com un tallafocs de subnet: encara que algú erròniament obr
 </li>
 <li>
 <p>Ara ja sols ens queda connectar amb l'EC2 de la subxarxa pública. Amb l'opció -A, les claus es mantenen en memòria i no es necessari utilitzar el -i indicant-li el fitxer .pem
-<div class="highlight"><pre><span></span><code>ssh -A ec2-user@direccióIpPublica
+<div class="highlight"><pre><span></span><code>ssh<span class="w"> </span>-A<span class="w"> </span>ec2-user@direccióIpPublica
 </code></pre></div></p>
 </li>
 <li>
@@ -1697,13 +1799,13 @@ El NACL pot actuar com un tallafocs de subnet: encara que algú erròniament obr
 <ul>
 <li>Des de la pestanya de <em>Code</em>, escriurem el codi associat a la nostra funció. Podem copiar i pegar el següent fragment.</li>
 </ul>
-<div class="highlight"><pre><span></span><code>export const handler = async (event) =&gt; {
-  console.log(&quot;Lambda invocada amb l&#39;event:&quot;, JSON.stringify(event));
-  return {
-      statusCode: 200,
-      body: &quot;Hola des de Lambda! Funció &#39;hello_world_lab&#39; executada correctament.&quot;
-  };
-};
+<div class="highlight"><pre><span></span><code><span class="n">export</span> <span class="n">const</span> <span class="n">handler</span> <span class="o">=</span> <span class="k">async</span> <span class="p">(</span><span class="n">event</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">{</span>
+  <span class="n">console</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="s2">&quot;Lambda invocada amb l&#39;event:&quot;</span><span class="p">,</span> <span class="n">JSON</span><span class="o">.</span><span class="n">stringify</span><span class="p">(</span><span class="n">event</span><span class="p">));</span>
+  <span class="k">return</span> <span class="p">{</span>
+      <span class="n">statusCode</span><span class="p">:</span> <span class="mi">200</span><span class="p">,</span>
+      <span class="n">body</span><span class="p">:</span> <span class="s2">&quot;Hola des de Lambda! Funció &#39;hello_world_lab&#39; executada correctament.&quot;</span>
+  <span class="p">};</span>
+<span class="p">};</span>
 </code></pre></div>
 <p>Aquest codi el que fa es quan rep un event, escriu al log el missatge "Lambda invocada..." i torna al client que l'ha cridat un JSON amb codi 200 i com a com un missatge per dir-li que s'ha executat correctament.</p>
 <p><img src="../../assets/u3/p4_2.png" alt="p4_2" class="centered-image-80"/></p>

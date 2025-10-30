@@ -265,3 +265,242 @@ sudo umount /data
 - Crea un snapshot
 - Desmunta i elimina el volum
 - Restaura'l el volum des del snapshot (és com la creació però seleccionant el snapshot al desplegable) i comprova si el fitxer està.
+
+
+---
+
+## Pràctica 8 - Creació i configuració d’una instància RDS
+
+Ara que ja sabem què és RDS i com funciona a nivell conceptual, aprendrem a crear una base de dades MySQL gestionada i a configurar la seua seguretat bàsica.
+
+Amazon RDS permet crear bases de dades de diversos motors (MySQL, PostgreSQL, MariaDB, Oracle, SQL Server o Aurora), però per a aquesta pràctica farem servir MySQL, ja que és el més comú en entorns DAW/DAM/ASIX/SMX.
+
+### Creació de la instància RDS
+
+- A la consola d’AWS, entra a *Aurora y RDS → Databases → Create database*.
+- Tria *Standard create* per vore totes les opcions.
+- A *Engine options*, selecciona:
+    - Engine type: MySQL
+    - Version: la que necessitem. Normalment AWS selecciona la més compatible per defecte.
+- A *Templates*, selecciona *Sandbox* (això usarà una microinstància gratuïta dins del laboratori).
+
+<img src="../../assets/u4/p8_1.png" alt="p8_1" class="centered-image-80"/>
+
+- Continuarem emplenant els camps:
+    - *DB instance identifier*: nom que li posem 
+    - *Master username*: nom d'usuari per a la bd (jo gastaré admin)
+    - *Master password*: introduïm una segura i la recordem (o l'anotem)
+
+- Continuarem a la secció de *Connectivity* on:
+    - Ens assegurem que la instància RDS s'associa a la VPC que dessitgem.
+        - Ens permet directament seleccionar la EC2 a la que volem lligar-la però també podem fer-ho després.
+    - *Public access*: No (la base de dades no ha d'estar exposta al públic general)
+    - *VPC security group*: Creem un SG nou o seleccionem un existent que ens permeta:
+        - Trànsit entrant al 3306 (port de MySQL) des del nostre EC2 i/o bastió.
+    - La resta de paràmetres es queden per defecte però li donem una ullada per vore tot el que ens permet configurar d'inici (nom de la base de dades, cada quan volem còpia de seguretat, etc)
+
+<img src="../../assets/u4/p8_2.png" alt="p8_2" class="centered-image-50"/>
+
+
+!!! tip "Recorda"
+    Perquè funcione la connexió, és imprescindible que:
+
+    - La instància EC2 i la RDS estiguen dins de la mateixa VPC.
+
+    - El SG de la RDS permeta entrades des del SG de l’EC2  pel port 3306.
+
+- Finalment li donem a *Create database* i es crearà la instància de la BD. Aquest procés sol tardar una miqueta.
+
+### Comprovar la instància RDS creada
+
+Una vegada finalitzat el procés de creació, revisem que els detalls de la base de dades són correctes i que els permisos estan correctament setejats.
+
+D'aquestes dades que ens dona, ens interesa el *Endpoint* que el gastarem per a poder connectar-nos a la base de dades des del nostre EC2. 
+
+<img src="../../assets/u4/p8_3.png" alt="p8_3" class="centered-image-50"/>
+
+
+---
+
+## Pràctica 9 - Connexió a la base de dades RDS per consola i per codi
+
+### Connexió des de consola
+Una vegada tenim la BD RDS creada, és equivalent a si haverem creat una EC2 i haverem instal·lat la base de dades dins. Per tant, per poder connectar-nos a ella, el procés és practicament el mateix:
+
+- Ens connectem per SSH a la instància EC2.
+- Instal·lem el client de MySQL:
+    ```bash
+    sudo apt update 
+    sudo apt install mysql-client -y
+    ```
+- Ens connectem a la RDS :
+    ```bash
+    mysql -h <endpoint> -P 3306 -u admin -p
+    ```
+
+<img src="../../assets/u4/p8_4.png" alt="p8_4" class="centered-image-50"/>
+
+- Una vegada connectats, ja podem executar instruccions MySQL per fer proves:
+    ```sql
+    CREATE DATABASE proves;
+    SHOW DATABASES;
+    ```
+!!! info "Error freqüent"
+    Si rebs *Access denied* o *Can't connect to MySQL server*, revisa:
+    - Que l’endpoint és correcte.
+    - Que EC2 i RDS estan a la mateixa VPC.
+    - Que el Security Group de la RDS permet connexions des del SG de la teua EC2 pel port 3306.
+
+### Connexió des de codi (PHP, per exemple)
+
+Una vegada sabem que tot funciona correctament, connectar-nos des de codi no és diferent a com ho hem fet fins ara. La única diferència serà que com a nom de servidor gastarem el nom de l'*Endpoint*. La resta de paràmetres i de configuracions es fan de la mateixa forma que en les unitats anteriors.
+
+```php
+<?php
+$servername = "rds-juanra.cj8d9u123abc.us-east-1.rds.amazonaws.com";
+$username = "admin";
+$password = "la_teua_contrasenya";
+$dbname = "proves";
+
+// Connexió a la base de dades
+$conn = new mysqli($servername, $username, $password, $dbname);
+
+//Continuaria amb el codi
+```
+
+---
+
+## Pràctica 10 - Integració EC2 + RDS
+
+Com a administrador cloud, vols comprovar que la teua aplicació web pot accedir a una base de dades gestionada sense exposar-la públicament.
+
+Per això:
+
+1. Partirem d'una instància EC2 que ja hem fet abans amb Nginx + PHP funcionant.
+2. Crea una instància RDS MySQL a la mateixa VPC (plantilla Sandbox).
+3. Connectat a ella per consola i crea una base de dades amb una taula i alguna dada.
+3. Configura els Security Groups perquè:
+    - La EC2 puga accedir al port 3306 de la RDS.
+    - La RDS no accepte cap connexió pública.
+4. Prova la connexió. Per fer-ho, crea una pàgina testdb.php que el que faja siga connectar-se a la base de dades i mostrar les dades (ho hem fet en unitats anteriors)
+
+
+---
+
+## Pràctica 11 - Creació d'una taula, inserció de dades i consulta amb DynamoDB
+
+### Creació de la taula
+
+- Per a crear una taula accedirem a *DynamoDB->Create Table*
+- Li donem un nom a la taula curt i identificatiu: p.e. 
+- Indiquem com es dirà el camp que serà *Partition key*.
+- Indiquem el camp que utilitzarem com a *Sort Key* (si en tenim).
+- En *Table settings* podem seleccionar *Customize settings* per assegurar-nos que el mode és *On-Demand* entre d'altres paràmetres. Per defecte ja ho està per tant podem deixar *Default settings* sense cap problema.
+- Fem click a *Create table* i en pocs segons apareixerà a la llista de taules.
+
+<img src="../../assets/u4/p11_1.png" alt="p11_1" class="centered-image-80"/>
+
+### Inserció de dades
+
+Per a insertar dades de forma manual en la taula que acabem de crear, seguirem els següents pasos:
+
+- Fem click sobre la taula que acabem de crear i accedim als detalls d'aquesta.
+- Fem click en *Actions->Create Item*
+
+<img src="../../assets/u4/p11_2.png" alt="p11_2" class="centered-image-80"/>
+
+- Introduim els valors que volem insertar. Per fer-ho més ràpid, aconselle fer-ho en format JSON.
+- Dins del format JSON podem utilitzar *DynamoDB JSON* que permet setejar els tipus de dades o bé insertar-les en el format JSON que coneguem.
+- Per exemple, anem a insertar una usuaria:
+
+```json
+{
+  "user_id": "u001",
+  "nom": "Anna Coll",
+  "ciutat": "València",
+  "rol": "desenvolupadora",
+  "any_experiencia": 2
+}
+```
+
+<img src="../../assets/u4/p11_3.png" alt="p11_3" class="centered-image-80"/>
+
+
+- Li donem a *Create item* per guardar-lo.
+
+- Repetim l'operació en tants usuaris com necessitem. De moment sols accepta un item per creació. Es pot importar un JSON des de S3 per a grans quantitats de dades però està deshabilitat a AWS Academy.
+
+```json
+{
+  "user_id": "u002",
+  "nom": "Marc Torres",
+  "ciutat": "Gandia",
+  "rol": "analista",
+  "any_experiencia": 4
+}
+```
+```json
+{
+  "user_id": "u003",
+  "nom": "Laura Pérez",
+  "ciutat": "València",
+  "rol": "devops",
+  "any_experiencia": 1
+}
+```
+
+<img src="../../assets/u4/p11_4.png" alt="p11_4" class="centered-image-80"/>
+
+
+### Consulta i filtratge d'elements
+
+Per a consultar dades dins d'una taula:
+
+- Des de la vista de la taula, fes click en *Explore table items*
+- Ahi vorem la secció *Scan or query items* on podrem gastar els filtres que necessitem
+- Al camp *user_id* escriu un valor existent i fes click en *Run*
+- Pots també utilitzar altres camps no clau per a buscar, però tardarà una miqueta més perquè sempre la búsqueda per clau serà més ràpida.
+
+<img src="../../assets/u4/p11_5.png" alt="p11_5" class="centered-image-80"/>
+
+
+- També podem utilitzar per a fer consultes *PartiQL*, un llenguatge SQL-like integrat dins de DynamoDB que ens permet escriure consultes més clares.
+
+- Per fer-ho, accedirem a la secció *PartiQL* i podrem executar consultes com les que coneguem de 1er.
+
+```sql
+SELECT * FROM "usuaris-dynamo-jr" WHERE ciutat='València';
+```
+
+<img src="../../assets/u4/p11_6.png" alt="p11_6" class="centered-image-80"/>
+
+- Podem fer altres proves:
+
+```sql
+SELECT nom, rol FROM "usuaris-dynamo-jr";
+```
+
+```sql
+SELECT * FROM "usuaris-dynamo-jr" WHERE any_experiencia > 2;
+```
+
+- El order by sols funciona sí hem posat la sort-key en el camp pel qual volem ordenar
+```sql
+SELECT * FROM "projectes-daw" WHERE id_projecte='p001' ORDER BY nom;
+```
+
+!!! note "Nota"
+    PartiQL no suporta totes les operacions SQL (com JOIN o GROUP BY).
+    És ideal per a consultes senzilles o filtratges puntuals.
+
+---
+
+## Pràctica 12 - Activitat DynamoDB
+
+- Crea una taula anomenada projectes-dam amb els camps:
+- Partition key → id_projecte (String) Sort key → nom (String)
+- Afegeix almenys tres ítems amb informació fictícia sobre projectes web o mòbils.
+- Prova de fer una consulta per id_projecte i després un filtre per nom.
+
+---
+

@@ -12,6 +12,7 @@
 
 El que fem ara és **connectar-los amb el món de l’emmagatzematge**, creant sistemes que reaccionen a canvis i guarden informació persistentment.
 
+---
 
 ## 🗂️ Introducció a l’emmagatzematge al núvol
 L’emmagatzematge al núvol permet desar informació de manera **segura, escalable i d’alta disponibilitat**, sense necessitat de gestionar directament el maquinari físic.
@@ -266,7 +267,186 @@ Es pot entendre com un NAS al núvol: un espai comú on moltes màquines poden l
 En el nostre context docent, pots considerar EFS com una opció més, però en la pràctica, els teus projectes faran servir S3 (objectes) i EBS (blocs).
 
 !!! example "Exercici entregable"
-    En aquest punt dels continguts, es recomana fer l'exercici 1 de l'entregable.
+    En aquest punt dels continguts, es recomana fer l'entregable PAC4 que trobareu a aules.
 
 !!! example "Curs AWS Academy Cloud Foundations "
     En aquest punt s'ha de realitzar el mòdul 7  (*Almacenamiento*) del curs d' *AWS Academy Cloud Foundations*. Aquest inclou un laboratori avaluable.
+
+---
+
+## Bases de dades relacionals al núvol (Amazon RDS)
+
+La majoria d’aplicacions web o mòbils necessiten un sistema de bases de dades per a guardar informació d’usuaris, contingut o configuracions.
+Tradicionalment, això implicava instal·lar i mantindre un servidor MySQL o PostgreSQL: actualitzacions, còpies de seguretat, configuració de xarxa, i vigilància constant del rendiment.
+
+!!! tip "Recordatori"
+    En la Unitat 3 ja vas crear una instància EC2 i  vas instal·lar MySQL de manera manual.
+    Amazon RDS permet aconseguir el mateix objectiu, però sense haver de gestionar el sistema operatiu ni el motor de la base de dades. 
+
+---
+
+### Què és Amazon RDS?
+
+Amazon RDS (Relational Database Service) és un servei completament gestionat que permet desplegar bases de dades relacionals com MySQL, PostgreSQL, MariaDB, Oracle o SQL Server.
+
+<img src="../../assets/u4/u4_8.png" alt="u4_8" class="centered-image-50"/>
+
+
+AWS s’encarrega automàticament de:
+
+- Aprovisionar els recursos (CPU, memòria, disc).
+- Fer còpies de seguretat automàtiques i snapshots manuals.
+- Reparar la base de dades en cas de fallades.
+- Aplicar parxes i actualitzacions de seguretat.
+- Escalar verticalment (més potència) o horitzontalment (replicació).
+
+
+---
+
+### Avantatges respecte a un servidor autogestionat
+
+| Aspecte             | EC2 amb MySQL manual               | Amazon RDS                                   |
+| ------------------- | ---------------------------------- | -------------------------------------------- |
+| Manteniment         | L’administrador s’encarrega de tot | AWS aplica parxes automàticament             |
+| Còpies de seguretat | S’han de programar manualment      | Backups automàtics i snapshots               |
+| Alta disponibilitat | Cal muntar rèpliques a mà          | RDS Multi-AZ ho fa automàticament            |
+| Escalabilitat       | Redimensionar la instància EC2     | Canvi de tipus d’instància des de la consola |
+| Cost                | Més flexible però menys segur      | Ligerament superior però estable i segur     |
+
+---
+
+### Components d’una instància RDS
+
+<img src="../../assets/u4/u4_7.png" alt="u4_7" class="centered-image-80"/>
+
+- **Instància RDS:**Representa el servidor virtual on s’executa el motor (MySQL, PostgreSQL...).
+- **Endpoint:**Nom DNS que utilitzarem per connectar-nos (mi-bd.xxxxxx.us-east-1.rds.amazonaws.com).
+- **Subxarxes i VPC:**Sempre està dins d’una VPC i normalment en subxarxes privades.
+- **Security Groups:**:Controlen qui pot connectar-se al port de la BBDD. 3306 (MySQL) o 5432 (PostgreSQL).
+- **Snapshots:**Còpies de seguretat que podem restaurar en qualsevol moment.
+
+
+---
+
+### Seguretat bàsica
+
+Quan creem una instància RDS, hem de decidir qui pot connectar-se.
+Les opcions més importants són:
+
+- VPC i subxarxa: normalment privada, accessible des d’una EC2 a la mateixa VPC i/o bastió.
+- Security Group: permetre el port 3306 (si és MySQL) només al SG del servidor EC2.
+- Autenticació: usuari i contrasenya d’administrador definits en crear la instància.
+
+!!! info "Compte amb la connexió pública"
+    Evita marcar “Public access = Yes” excepte per a proves puntuals.
+    Una base de dades mai no hauria de ser pública a Internet.
+
+!!! example "Pràctica sugerida"
+    En aquest punt dels continguts, es recomana fer la [pràctica 8, 9 i 10 de la unitat 4](u4_practiques.md).
+
+---
+
+## Bases de dades no relacionals al núvol (DynamoDB)
+
+Amazon DynamoDB és el servei de base de dades NoSQL completament gestionat d’AWS.
+Està pensat per a aplicacions web i mòbils que necessiten rendiment alt, latència mínima i escalabilitat automàtica, sense preocupar-se per la gestió de servidors o del maquinari.
+
+<img src="../../assets/u4/u4_9.png" alt="u4_9" class="centered-image-50"/>
+
+
+---
+
+### Per què DynamoDB?
+
+!!! info "Recordatori 1er curs"
+    En el mòdul de Bases de Dades ja has treballat amb models NoSQL com MongoDB o Firebase.
+    DynamoDB comparteix moltes d’aquestes característiques, però destaca per la seua integració nativa amb altres serveis AWS i pel rendiment sota càrregues molt altes.
+
+Les seues principals característiques són:
+
+- **Gestió totalment automàtica:** no cal crear instàncies, ni definir tamanys de disc, ni configurar servidors.
+- **Escalabilitat automàtica:** augmenta o redueix la capacitat segons el trànsit.
+- **Alta disponibilitat:** les dades es repliquen automàticament en tres zones de disponibilitat dins d’una mateixa regió.
+- **Latència de mil·lisegons:** especialment adequada per a aplicacions que necessiten respostes molt ràpides (API, jocs, IoT…).
+- **Integració directa** amb Lambda, API Gateway, CloudWatch, IAM, S3…
+
+---
+
+### Estructura bàsica de DynamoDB
+
+DynamoDB emmagatzema dades en taules (no en col·leccions ni documents).
+Cada taula està formada per ítems (similars a registres) i atributs (similars a camps).
+
+Cada taula ha de definir una clau primària, que pot ser:
+
+| Tipus de clau                            | Format         | Exemple                 | Cas d’ús                                        |
+| ---------------------------------------- | -------------- | ----------------------- | ----------------------------------------------- |
+| **Clau simple (Partition key)**          | Un sol atribut | `user_id`               | Cerca directa per identificador únic            |
+| **Clau composta (Partition + Sort key)** | Dos atributs   | `user_id` + `timestamp` | Històrics, registres per usuari, versions, etc. |
+
+Els atributs poden ser de tipus:
+
+ - *String, Number, Boolean, Binary, List, Map, Set*
+
+!!! tip "Exemple "
+    ```json
+    { 
+        "user_id": "u123", 
+        "timestamp": "2025-10-28T10:00:00", 
+        "nom": "Anna Coll", 
+        "ciutat": "València", 
+        "compres": 12 
+    }
+    ```
+
+!!! info "On s'indiquen les claus?"
+    En DynamoDB no hi ha cap atribut reservat com _id (a diferència de MongoDB).
+    Eres tu qui defineix quins camps seran les claus quan crees la taula. S'estudia més endavant.
+
+#### Models de treball
+
+Quan crees una taula, AWS et demana com vols gestionar-ne la capacitat:
+
+| Mode            | Descripció                                                    | Quan utilitzar-lo                                       |
+| --------------- | ------------------------------------------------------------- | ------------------------------------------------------- |
+| **On-Demand**   | AWS ajusta automàticament la capacitat segons les peticions.  | Ideal per a pràctiques i aplicacions variables.         |
+| **Provisioned** | Definixes manualment la taxa de lectura/escriptura per segon. | Per a entorns amb càrregues constants o cost controlat. |
+
+!!! tip "Per al laboratori"
+    Tria On-Demand, ja que evita errors de capacitat i s’ajusta automàticament a l’ús (sense cost extra dins d’AWS Academy).
+
+---
+
+### Seguretat i permisos
+
+- L’accés a DynamoDB es controla mitjançant IAM (usuari o rol). 
+- Pots restringir l’accés a una taula concreta o a determinades operacions (lectura, escriptura, o totes dues).
+- DynamoDB integra CloudWatch per monitorar l’ús i el rendiment.
+
+---
+
+### Casos d’ús habituals
+
+- Aplicacions web o mòbils amb consultes senzilles però molt freqüents.
+- API que gestionen informació d’usuaris o sessions.
+- Sistemes IoT amb registres d’esdeveniments constants.
+- Aplicacions serverless amb Lambda que guarden informació sense un servidor propi.
+
+!!!example "Mini-Activitat"
+    Llig atentament els següents casos i indica quin tipus de clau triaries per a cada un:
+
+    | Escenari | Tipus de clau |
+    |-----------|---------------|
+    | 1️⃣ Una aplicació de missatgeria vol guardar cada missatge amb el seu usuari i hora d’enviament. | ? |
+    | 2️⃣ Un sistema d’usuaris on només cal identificar cada persona pel seu `user_id`. | ? |
+    | 3️⃣ Un registre de temperatures de sensors IoT, on cada dispositiu envia dades cada minut. | ? |
+
+
+!!! example "Pràctica sugerida"
+    En aquest punt dels continguts, es recomana fer la [pràctica 11 i 12 de la unitat 4](u4_practiques.md).
+
+!!! example "Curs AWS Academy Cloud Foundations "
+    En aquest punt s'ha de realitzar el mòdul 8  (*Bases de dades*) del curs d' *AWS Academy Cloud Foundations*. Aquest inclou un laboratori avaluable.
+
+!!! example "Exercici entregable"
+    En aquest punt dels continguts, es recomana fer l'entregable PAC5 que trobareu a aules.
