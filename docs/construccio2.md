@@ -1,1 +1,1 @@
-<img src="../../assets/index/construccio_juanra.png" alt="en construcción" class="centered-image-50"/>
+<img src="../../assets/index/en_construccio_jr.png" alt="en construcción"/>
