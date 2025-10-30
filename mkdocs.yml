@@ -73,6 +73,9 @@ nav:
     - U4 - Emmagatzenament i bases de dades al núvol:
        - Continguts: cloud/u4_continguts.md  
        - Pràctiques: cloud/u4_practiques.md
+    - U5 - Facturació, costos i optimització: construccio.md
+    - U6 - Arquitectura escalable, resilient i monitorització: construccio2.md
+
 
 
     - Intruccions d'interés: 
