@@ -1243,7 +1243,7 @@ sudo systemctl status nginx
 <hr />
 <h2 id="installacio-i-configuracio-de-php-sobre-nginx-en-amazon-linux-ami">Instal·lació i configuració de PHP sobre Nginx en Amazon Linux AMI</h2>
 <p>Instal·lem PHP:
-<div class="highlight"><pre><span></span><code>sudo dnf install -y php php-fpm php-cli php-common php-devel php-xml php-mbstring php-intl php-pdo git unzip php-pear php-devel composer
+<div class="highlight"><pre><span></span><code>sudo dnf install -y php php-mysql php-mysqli php-cli php-curl php-zip php-xml php-gd php-mbstring php-intl php-mongodb composer
 sudo systemctl enable php-fpm
 sudo systemctl start php-fpm
 sudo systemctl status php-fpm
