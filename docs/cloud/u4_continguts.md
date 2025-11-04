@@ -193,9 +193,9 @@ Amazon S3, que és el servei d’emmagatzematge d’objectes més utilitzat a AW
 
 
 !!! tip "Quan fer servir cadascun"
-- S3: quan l’aplicació llig o escriu fitxers complets (imatges, PDFs, vídeos…).
-- EBS: quan necessites un disc per al sistema o una base de dades.
-- EFS: quan diverses instàncies necessiten accedir als mateixos fitxers simultàniament.
+    - S3: quan l’aplicació llig o escriu fitxers complets (imatges, PDFs, vídeos…).
+    - EBS: quan necessites un disc per al sistema o una base de dades.
+    - EFS: quan diverses instàncies necessiten accedir als mateixos fitxers simultàniament.
 
 !!! example "Mini-activitat"
     Observa aquestes situacions i indica quin servei faries servir i per què:

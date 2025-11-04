@@ -14,7 +14,7 @@ sudo systemctl status nginx
 
 Instal·lem PHP:
 ```
-sudo dnf install -y php php-fpm php-cli php-common php-devel php-xml php-mbstring php-intl php-pdo git unzip php-pear php-devel composer
+sudo dnf install -y php php-mysql php-mysqli php-cli php-curl php-zip php-xml php-gd php-mbstring php-intl php-mongodb composer
 sudo systemctl enable php-fpm
 sudo systemctl start php-fpm
 sudo systemctl status php-fpm

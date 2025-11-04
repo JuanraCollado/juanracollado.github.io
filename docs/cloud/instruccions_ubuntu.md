@@ -153,7 +153,7 @@ sudo systemctl start nginx
 ## Instal·lació de PHP sobre servidor Nginx en Ubuntu (preparat per a MongoDB)
 
 ```
-sudo apt install -y php-fpm php-cli php-mbstring php-xml php-zip php-mongodb composer
+sudo apt install -y php php-mysql php-mysqli php-cli php-curl php-zip php-xml php-gd php-mbstring php-intl php-mongodb composer
 sudo nano /etc/nginx/sites-available/default #cal entrar a modificar la config
 ```
 
