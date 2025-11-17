@@ -347,6 +347,7 @@ Una vegada tenim la BD RDS creada, és equivalent a si haverem creat una EC2 i h
     ```
 !!! info "Error freqüent"
     Si rebs *Access denied* o *Can't connect to MySQL server*, revisa:
+    
     - Que l’endpoint és correcte.
     - Que EC2 i RDS estan a la mateixa VPC.
     - Que el Security Group de la RDS permet connexions des del SG de la teua EC2 pel port 3306.

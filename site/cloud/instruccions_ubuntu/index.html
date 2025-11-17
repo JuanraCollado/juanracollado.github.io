@@ -1439,7 +1439,7 @@ sudo systemctl start nginx
 </code></pre></div>
 <hr />
 <h2 id="installacio-de-php-sobre-servidor-nginx-en-ubuntu-preparat-per-a-mongodb">Instal·lació de PHP sobre servidor Nginx en Ubuntu (preparat per a MongoDB)</h2>
-<div class="highlight"><pre><span></span><code>sudo apt install -y php-fpm php-cli php-mbstring php-xml php-zip php-mongodb composer
+<div class="highlight"><pre><span></span><code>sudo apt install -y php php-mysql php-mysqli php-cli php-curl php-zip php-xml php-gd php-mbstring php-intl php-mongodb composer
 sudo nano /etc/nginx/sites-available/default #cal entrar a modificar la config
 </code></pre></div>
 <p>Ho sustituim pel següent contingut (atenció a la versió del php):

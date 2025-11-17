@@ -14,7 +14,7 @@ echo "<h1>Benvingut a la meua web d'Apache en Ubuntu en una EC2</h1>" | sudo tee
 
 ```
 sudo apt update -y
-sudo apt install -y php libapache2-mod-php php-mysql
+sudo apt install -y php libapache2-mod-php php-mysql php-mysqli php-cli php-curl php-zip php-xml php-gd php-mbstring php-intl php-mongodb composerx
 sudo systemctl restart apache2
 ```
 
