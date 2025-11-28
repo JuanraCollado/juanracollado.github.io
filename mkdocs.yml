@@ -49,7 +49,7 @@ theme:
       accent: deep orange
       toggle:
         icon: material/brightness-4
-        name: Cambiar a modo claro
+        name: Cambiar a modo claro 
   font:
     text: Roboto
     code: Roboto Mono
@@ -73,7 +73,9 @@ nav:
     - U4 - Emmagatzenament i bases de dades al núvol:
        - Continguts: cloud/u4_continguts.md  
        - Pràctiques: cloud/u4_practiques.md
-    - U5 - Facturació, costos i optimització: construccio.md
+    - U5 - Facturació, costos i optimització: 
+       - Continguts: cloud/u5_continguts.md  
+       - Pràctiques: cloud/u5_practiques.md
     - U6 - Arquitectura escalable, resilient i monitorització: construccio2.md
 
 
