@@ -45,6 +45,24 @@ Intenta accedir a la URL: què passa?
 
 <img src="../../assets/u4/p1_2.png" alt="p1_2" class="centered-image-80"/>
 
+- Per fer-ho, cal desactivar el bloqueig per a l'accés públic i afegir la següent policy que permitirà l'accés a tots els objectes del bucket.
+
+```
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "PublicReadGetObject",
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::NOM-BUCKET/*"
+    }
+  ]
+}
+
+```
+
 
 ---
 

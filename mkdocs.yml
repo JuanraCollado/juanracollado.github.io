@@ -76,9 +76,9 @@ nav:
     - U5 - Facturació, costos i optimització: 
        - Continguts: cloud/u5_continguts.md  
        - Pràctiques: cloud/u5_practiques.md
-    - U6 - Arquitectura escalable, resilient i monitorització: construccio2.md
-
-
+    - U6 - Arquitectura escalable, resilient i monitorització: 
+       - Continguts: cloud/u6_continguts.md  
+       - Pràctiques: cloud/u6_practiques.md
 
     - Intruccions d'interés: 
         - Ubuntu: cloud/instruccions_ubuntu.md 
