@@ -83,7 +83,8 @@ nav:
         - Ubuntu: cloud/instruccions_ubuntu.md 
         - Linux AMI: cloud/instruccions_linuxami.md 
     - Enllaços d'interés: cloud/links.md 
-  - Taller Jornades: construccio.md
+  - Tallers: 
+    - La teua web al núvol amb AWS:  tallers/taller_AWS_SMX.md
   - Material de suport: 
         - Repàs de xarxes: suport/repasXarxes.md 
 
