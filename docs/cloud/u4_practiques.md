@@ -5,7 +5,7 @@
 ---
 ## Pràctica 0 - Preparació de l'entorn
 
-🎯 Objectiu: Crear un entorn bàsic per a les pràctiques d'aquesta unitat.
+Objectiu: Crear un entorn bàsic per a les pràctiques d'aquesta unitat.
 
 - Crea una VPC amb CIDR 10.0.0.0/16 i una subxarxa pública.
 - Afegix un Internet Gateway i una taula de rutes amb sortida a Internet.

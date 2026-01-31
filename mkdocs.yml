@@ -3,7 +3,7 @@
 site_name: Juanra Collado
 site_author: Juanra Collado
 site_description: Espai de documentació tècnica i recursos per a DAW, DAM, ASIX i altres tecnologies.
-site_url: https://juanracollado.github.io/
+site_url: https://www.juanracollado.com
 
 # Configuración del tema git remote set-url origin git@github.com:JuanraCollado/web.git
 
@@ -14,16 +14,16 @@ theme:
   favicon: assets/logos/favicon.ico
   features:
     #- navigation.tabs
-    - navigation.sections
-    - navigation.indexes
+    #- navigation.sections # Secciones de navegación
+    - navigation.prune # Secciones de navegación sin expandir
+    - navigation.indexes 
     - navigation.tracking    # Mantiene activa la navegación mientras desplazas
-    - #navigation.expand # Expande automáticamente los menús
-    - navigation.sections # Secciones de navegación
+    #- navigation.expand # Expande automáticamente los menús
     - navigation.instant # Carga instantánea de enlaces
     - navigation.search.highlight
     - navigation.search.suggest
     - navigation.search
-    - #toc.integrate # Integración de la tabla de contenidos
+    #- toc.integrate # Integración de la tabla de contenidos
     - navigation.top
     - content.code.copy
     - content.code.annotate
@@ -83,6 +83,9 @@ nav:
         - Ubuntu: cloud/instruccions_ubuntu.md 
         - Linux AMI: cloud/instruccions_linuxami.md 
     - Enllaços d'interés: cloud/links.md 
+  - Píndoles formatives:
+    - Com instal·lar un certificat SSL gratuït amb Let's Encrypt: pindoles/ssl_letsencrypt.md
+    - Com apuntar un domini a la IP d’un servidor: pindoles/apuntar_domini_vps.md
   - Tallers: 
     - La teua web al núvol amb AWS:  tallers/taller_AWS_SMX.md
   - Material de suport: 

@@ -15,7 +15,7 @@ Exploració inicial de la interfície: menú de serveis, barra de cerca, regions
 Identificació dels serveis més visibles (EC2, S3, IAM, RDS, Lambda).
 
 
-### 🔐 1. Accés al portal d’AWS Academy
+### 1. Accés al portal d’AWS Academy
 
 1.  Hauràs rebut un correu com aquest al correu associat a la teua identitat digital **(@gva.es)**. Si no ho has fet, posa't en contacte amb el professor.  
     Si  el problema el tens amb les credencials per accedir al correu de la teua identitat digital, hauràs de consultar-ho amb **secretaria del centre** o el **tutor o tutora**.
@@ -41,7 +41,7 @@ Identificació dels serveis més visibles (EC2, S3, IAM, RDS, Lambda).
 ---
 
 # Pràctica 2 - Laboratoris en AWS
-## ❓Què és un AWS Academy Learner Lab?
+## Què és un AWS Academy Learner Lab?
 Un **AWS Academy Learner Lab** és un entorn pràctic a la plataforma de núvol Amazon Web Services (AWS) dissenyat especialment per a estudiants. En aquest laboratori, podràs experimentar i posar en pràctica els coneixements sobre serveis d’informàtica en el núvol de forma segura, controlada i sense risc de gastar diners reals.
 
 Cada alumne disposa d’un crèdit virtual i d’uns permisos limitats, que li permeten crear, gestionar i eliminar recursos d’AWS (com màquines virtuals, bases de dades, emmagatzematge, etc.), seguint les activitats i pràctiques que proposa el professorat.

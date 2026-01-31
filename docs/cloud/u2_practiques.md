@@ -5,7 +5,7 @@
 ---
 ## Pràctica 1 - Regions i AZs 
 
-🎯 Objectiu: veure regions i AZs en acció.
+Objectiu: veure regions i AZs en acció.
 
 1. Entrar a la consola d’AWS Academy.
 

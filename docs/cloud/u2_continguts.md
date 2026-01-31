@@ -1,4 +1,4 @@
-# U2 - 🌍 Infraestructura global i serveis bàsics: EC2 i seguretat inicial
+# U2 - Infraestructura global i serveis bàsics: EC2 i seguretat inicial
 
 **🎯 RA's vinculats**: RA1, RA2, RA3
 
@@ -29,7 +29,7 @@ En [aquest enllaç](https://aws.amazon.com/es/about-aws/global-infrastructure/re
 
 ---
 
-#### 🧩 Característiques d’una regió
+#### Característiques d’una regió
 - **Separació geogràfica**: cada regió està en un país o àrea concreta.
 
 - **Compliment legal i normatiu**: algunes empreses han de mantindre dades dins del seu territori (ex: dades mèdiques a la UE).
@@ -202,7 +202,7 @@ Amazon Elastic Compute Cloud (EC2) és un servei fonamental dins d’AWS. Permet
 
 📌 Es diu elastic perquè podem crear, aturar, eliminar o redimensionar aquestes instàncies de manera ràpida segons les necessitats.
 
-### 🔑 Característiques principals d’EC2:
+### Característiques principals d’EC2:
 
 - Elecció de diferents tipus d’instància (CPU, memòria, GPU, emmagatzematge optimitzat, etc.).
 
@@ -251,7 +251,7 @@ Abans de crear la primera instància cal conèixer alguns termes:
 
 ---
 
-## 🔐 Seguretat bàsica en AWS
+## Seguretat bàsica en AWS
 
 La seguretat és un dels pilars fonamentals del núvol. AWS segueix un model anomenat responsabilitat compartida:
 
@@ -261,7 +261,7 @@ El client és responsable de la seguretat del que crea i configura dins del núv
 
 ---
 
-### 🔑 Autenticació i accés a les instàncies
+### Autenticació i accés a les instàncies
 
 Per accedir a una instància EC2 s’utilitzen parells de claus (key pairs) basats en criptografia asimètrica:
 
@@ -274,14 +274,14 @@ Això substitueix les contrasenyes tradicionals i és molt més segur.
 Al crear una instància, ens pregunta quina clau volem gastar. Per defecte, als laboratoris ja tenim una anomenada *vockey* la qual es pot descarregar desde qualsevol moment des del panell de control del laboratori.
 
 !!! danger "Compte!!!!"
-    👉 Si es perd la clau privada, no hi ha manera senzilla d’accedir a la instància. 
+    Si es perd la clau privada, no hi ha manera senzilla d’accedir a la instància. 
 
 
 La forma d'accedir utilitzant aquest certificat és part de l'entregable d'aquesta unitat.
 
 ---
 
-### 🌐 Seguretat de xarxa a AWS
+### Seguretat de xarxa a AWS
 
 Quan una instància EC2 s’executa, està dins d’una VPC (Virtual Private Cloud), que és una xarxa virtual pròpia. Açò passa sempre, encara que nosaltres no ho fem explicitament. La forma de gestionar les VPC's es veu a la següent unitat.
 

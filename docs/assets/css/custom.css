@@ -13,6 +13,13 @@
     width: 50%; 
 }
 
+.centered-image-30 {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    width: 30%; 
+}
+
 /*Eliminar excesivo maregen inferior tras titulo principal de la página*/
 .md-main__inner .md-content h1:first-of-type {
   margin-bottom: 0rem; /* Prova amb el valor que prefereixis */

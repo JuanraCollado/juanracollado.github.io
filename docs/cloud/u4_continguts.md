@@ -14,7 +14,7 @@ El que fem ara és **connectar-los amb el món de l’emmagatzematge**, creant s
 
 ---
 
-## 🗂️ Introducció a l’emmagatzematge al núvol
+## Introducció a l’emmagatzematge al núvol
 L’emmagatzematge al núvol permet desar informació de manera **segura, escalable i d’alta disponibilitat**, sense necessitat de gestionar directament el maquinari físic.
 En lloc de discos locals, els serveis al núvol ofereixen volums, fitxers o objectes virtuals accessibles des de qualsevol lloc.
 

@@ -5,7 +5,7 @@
 ---
 ## Pràctica 1 - Disseny mínim amb VPC + Subnet + IGW
 
-🎯 Objectiu: En aquesta pràctica inicial, farem un disseny mínim:
+Objectiu: En aquesta pràctica inicial, farem un disseny mínim:
 
 - Subxarxa pública: per a màquines que necessiten accés públic (servidors web, bastió). Un bastió és una porta d'entrada colocada en la subxarxa pública que permet connectar-se a una subxarxa privada. D'aquesta forma, quan un administrador vol entrar a, per exemple, un servidor d'aplicació o base de dades, primer es conecta al bastió i des d'allí ja es connectar a les màquines internet. Així sols obrim ports en una màquina i és més senzill monitoritzar.
 

@@ -2,17 +2,17 @@
 
 **🎯 RA's vinculats**: RA1 i RA2
 
-## ☁️ Què és la computació al núvol?
+## Què és la computació al núvol?
 
 La **computació al núvol** (*cloud computing*) és la distribució de serveis informàtics a través d’internet: servidors, emmagatzematge, bases de dades, xarxes, programari, anàlisi i molt més.
 
-Permet **accedir als recursos de manera remota, sota demanda i pagant només pel que s'utilitza**.
+Permet accedir als recursos de manera remota, sota demanda i pagant només pel que s'utilitza.
 
 📌 Aquesta tecnologia ha canviat la manera com les empreses desenvolupen, despleguen i mantenen les seues aplicacions.
 
 ---
 
-### 🔁 Diferències amb el model tradicional (*on-premise*)
+### Diferències amb el model tradicional (*on-premise*)
 
 En un model tradicional, l’empresa ha de:
 
@@ -32,7 +32,7 @@ _Infraestructura tradicional vs. computació al núvol - Font: softexpert_
 
 ---
 
-## 🧩 Característiques principals del núvol
+## Característiques principals del núvol
 
 1. **Escalabilitat**
     - Els recursos poden créixer o reduir-se automàticament segons les necessitats (per exemple, més servidors si augmenta el trànsit web).
@@ -68,13 +68,13 @@ _Infraestructura tradicional vs. computació al núvol - Font: softexpert_
 
 ---
 
-## 🧱 Models de servei: IaaS, PaaS, SaaS
+## Models de servei: IaaS, PaaS, SaaS
 
 La computació al núvol es divideix segons **el nivell de control** i responsabilitat que té l’usuari:
 
 ---
 
-### 🖥️ IaaS (Infrastructure as a Service)
+### IaaS (Infrastructure as a Service)
 
 **Què ofereix?**  
 Infraestructura virtualitzada: servidors, discos, xarxes, etc.
@@ -84,13 +84,14 @@ El sistema operatiu, aplicacions, configuracions, actualitzacions.
 
 📌 **Exemples en AWS:** EC2, EBS, VPC, Elastic Load Balancing
 
-✅ Ideal per a:  
+Ideal per a:  
+
 - Administradors de sistemes  
 - Desenvolupadors que necessiten control total
 
 ---
 
-### 🛠️ PaaS (Platform as a Service)
+### PaaS (Platform as a Service)
 
 **Què ofereix?**  
 Una plataforma preparada per executar aplicacions, sense preocupar-se de la infraestructura.
@@ -98,15 +99,16 @@ Una plataforma preparada per executar aplicacions, sense preocupar-se de la infr
 **L’usuari controla:**  
 Només el codi i la configuració de l'aplicació.
 
-📌 **Exemples en AWS:** Elastic Beanstalk, AWS Lambda (amb matisos)
+**Exemples en AWS:** Elastic Beanstalk, AWS Lambda (amb matisos)
 
-✅ Ideal per a:  
+Ideal per a:  
+
 - Desenvolupadors que volen centrar-se en el codi  
 - Prototipat ràpid d'aplicacions
 
 ---
 
-### 💻 SaaS (Software as a Service)
+### SaaS (Software as a Service)
 
 **Què ofereix?**  
 Aplicacions llestes per utilitzar a través d’Internet.
@@ -128,47 +130,53 @@ _Comparativa models - Font: zscaler_
 
 ---
 
-## 🌐 Models de desplegament: Públic, Privat i Híbrid
+## Models de desplegament: Públic, Privat i Híbrid
 
 ---
 
-### 🔓 Núvol públic
+### Núvol públic
 
 Els recursos s’allotgen en centres de dades d’un proveïdor (com AWS) i es comparteixen entre múltiples clients.
 
-✅ Avantatges:  
+Avantatges:  
+
 - Menor cost inicial  
 - Escalabilitat immediata  
 - Manteniment a càrrec del proveïdor  
 
-📛 Desavantatges:  
+Desavantatges:  
+
 - Menys control directe  
 - Possibles preocupacions de privadesa en entorns regulats  
 
 ---
 
-### 🔐 Núvol privat
+### Núvol privat
 
 Infraestructura dedicada exclusivament a una sola organització.
 
-Pot estar allotjada:  
+Pot estar allotjada: 
+
 - A les instal·lacions de l’empresa  
 - O gestionada per un proveïdor en un entorn dedicat  
 
-✅ Avantatges:  
+Avantatges:  
+
 - Major control, seguretat i personalització
 
-📛 Desavantatges:  
+Desavantatges: 
+
 - Costos més alts  
 - Escalabilitat i flexibilitat limitada  
 
 ---
 
-### 🌩️ Núvol híbrid
+### Núvol híbrid
 
 Combinació de núvol privat i públic. Permet aprofitar el millor de cada món.
 
-✅ Exemple:  
+Exemple:
+ 
 - L’empresa manté dades sensibles en núvol privat  
 - I utilitza el núvol públic per a càrregues de treball temporals  
 
@@ -177,11 +185,11 @@ _Públic vs Privat vs Híbrid - Font: abusix_
 
 ---
 
-## 🚀 Introducció a AWS
+## Introducció a AWS
 
 **Amazon Web Services (AWS)** és el líder mundial en serveis al núvol, amb milers de milions de dòlars d’infraestructura distribuïda globalment.
 
-📌 Fundada en 2006, ofereix **més de 200 serveis** que cobreixen tots els àmbits del desenvolupament informàtic: còpia de seguretat, IA, anàlisi de dades, desplegament web, etc.
+Fundada en 2006, ofereix més de 200 serveis que cobreixen tots els àmbits del desenvolupament informàtic: còpia de seguretat, IA, anàlisi de dades, desplegament web, etc.
 
 !!!note "Sabies què Amazon guanya més diners amb AWS que amb la seua tenda?"
     Encara que Amazon és conegut per la majoria de la població per la seua tenda online, el **61,4%** dels seus beneficis provenen de AWS i tan sols el **38,6%** restant provenen de la tenda.
@@ -189,7 +197,7 @@ _Públic vs Privat vs Híbrid - Font: abusix_
 <img src="../../assets/u1/regions_aws.png" alt="infraestructura d'AWS" width="800"/>
 _Infraestructura global d’AWS - Font: salesforce_
 
-### 🔧 Serveis fonamentals que es treballaran durant el curs
+### Serveis fonamentals que es treballaran durant el curs
 
 | Servei | Funció principal |
 |--------|------------------|
@@ -199,7 +207,7 @@ _Infraestructura global d’AWS - Font: salesforce_
 | RDS | Bases de dades relacionals |
 | Lambda | Execució de codi sense servidor |
 
-> 💬 **Curiositat**  
+> **Curiositat**  
 > Netflix, NASA, BMW, i moltes start-ups utilitzen AWS per al seu funcionament diari.
 
 ---
