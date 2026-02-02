@@ -79,9 +79,7 @@ nav:
     - U6 - Arquitectura escalable, resilient i monitorització: 
        - Continguts: cloud/u6_continguts.md  
        - Pràctiques: cloud/u6_practiques.md
-    - Intruccions d'interés: 
-        - Ubuntu: cloud/instruccions_ubuntu.md 
-        - Linux AMI: cloud/instruccions_linuxami.md 
+
     - Enllaços d'interés: cloud/links.md 
   - Píndoles formatives:
     - Com instal·lar un certificat SSL gratuït amb Let's Encrypt: pindoles/ssl_letsencrypt.md
@@ -90,6 +88,9 @@ nav:
     - La teua web al núvol amb AWS:  tallers/taller_AWS_SMX.md
   - Material de suport: 
         - Repàs de xarxes: suport/repasXarxes.md 
+        - Intruccions d'interés: 
+          - Ubuntu: cloud/instruccions_ubuntu.md 
+          - Linux AMI: cloud/instruccions_linuxami.md 
 
 
 # Extensiones de Markdown
