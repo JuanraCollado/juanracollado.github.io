@@ -3,16 +3,10 @@
 
 ---
 
-## Pràctica 1 - Primer contacte amb AWS ☁️
+## Pràctica 1 - Primer contacte amb AWS
 
 !!! note "IMPORTANT"
     Aquesta pràctica no podràs fer-la fins que el professor no et done d'alta a AWS Academy.
-
-Primer accés a l’entorn de laboratori
-Accés a l’entorn d’AWS Academy (AWS Educate).
-Primer inici de sessió a la consola.
-Exploració inicial de la interfície: menú de serveis, barra de cerca, regions.
-Identificació dels serveis més visibles (EC2, S3, IAM, RDS, Lambda).
 
 
 ### 1. Accés al portal d’AWS Academy
@@ -57,14 +51,17 @@ Cada alumne disposa d’un crèdit virtual i d’uns permisos limitats, que li p
     7. Si intentem tindre 20 o més instàncies iniciades ens **desactivaran el compte i es borraran tots els recursos**, perdent tot el progrés del laboratori.
 
 **L'accés al Lab** es realitzarà de la mateixa forma que hem vist a la pràctica 1. Es a dir, rebrem un correu dient-nos que se'ns ha convidat a un Learner Lab i una vegada acceptem veurem el **Lab al nostre Dashboard**.
+
 <img src="../../assets/u1/p2_dash.png" alt="captura dash" width="500" class="centered-image-80"/>  
 
 Si accedim a l'apartat de continguts, trobarem **l'enllaç per accedir al lab** juntament d'informació d'utilitat per al seu ús.
 !!!note "Cal llegir la documentació oficial"
     Com a bons informàtics, hem d'acostumar-se a **sempre** llegir la referència i documentació oficial de les ferramentes que anem a gastar.
+
 <img src="../../assets/u1/p2_acces.png" alt="captura acces lab" width="700" class="centered-image-80"/>  
 
 Una vegada dins del lab i després d'haver acceptat les condicions d'ús, ens trobarem al que anomenarem *quadre de control del lab* i qué varies parts que cal entendre bé.
+
 <img src="../../assets/u1/p2_prelab.png" alt="captura acces lab2" width="700" class="centered-image-80"/>  
 
 
@@ -76,11 +73,13 @@ Una vegada dins del lab i després d'haver acceptat les condicions d'ús, ens tr
 6. **Reset lab** - Eliminarà tot el que tenim fet al laboratori. Aquest botó el gastarem quan estem segurs que ja hem finalitzat amb la pràctica i que no necessitem el que hem fet per a la següent. 
 
 Una vegada hem iniciat el lab amb *Start Lab* i l'estat estiga en verd, si fem click al botó *AWS(1)* accedirem a l'entorn de treball d'AWS i veurem algo semblant al següent:
+
 <img src="../../assets/u1/p2_lab1.png" alt="captura entorn"  class="centered-image-80"/>  
 
 Aquest és el punt d'entrada de l'entorn de treball d'AWS i conté moltes seccions que anirem treballant durant les diferents unitats.  
 
 A la part superior, trobem un **buscador** on podrem trobar els diferents serveis que composen AWS com, per exemple, el de màquines virtuals, anomenat EC2, així com altres serveis importants com S3 o RDS, entre d'altres. A més, també podem veure informació interessant com la regió en la que ens trobem o l'idioma en el que tenim la plataforma dins de l'opció de configuració.
+
 <img src="../../assets/u1/p2_ec2.png" alt="captura ec2"  class="centered-image-80"/>  
 
 
